@@ -4,6 +4,14 @@ This repo contains the looprail version of the [titstack pr-readiness](https://g
 
 It's simply here to provide an example for how such complex workflows work in looprails.
 
+<p align="center">
+  <a href="https://www.youtube.com/shorts/9Oto489BuHA">
+    <img src="https://i.ytimg.com/vi/9Oto489BuHA/oardefault.jpg" alt="Watch the video: Titstack PR Review Process" width="280">
+  </a>
+  <br>
+  <a href="https://www.youtube.com/shorts/9Oto489BuHA">▶ Promotion Video Explaining this repo! </a>
+</p>
+
 ## Howto
 
 - Clone this repo
