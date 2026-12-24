@@ -1,0 +1,5 @@
+$ jq -r '.findings[] | "[\(.severity)] \(.title)"' "$LOOPRAIL_STATE"
+jq -e '.findings | length == 0' "$LOOPRAIL_STATE" > /dev/null
+
+[should] User guide still tells users to run the plain winget command the change says fails when elevated
+[should] New 'non-administrator terminal' advice cannot work when WinUtil was elevated with another account's credentials

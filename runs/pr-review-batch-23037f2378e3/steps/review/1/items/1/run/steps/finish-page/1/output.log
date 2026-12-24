@@ -1,5 +1,0 @@
-$ SAID='save them as a patch'; PR='5349'; TITLE='fix(win11creator): pass --scope machine when installing oscdimg'; DIR='work/pr-5349'; HEAD='3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450'
-set -eu
-node tools/write-review.mjs --pr "$PR" --title "$TITLE" --dir "$DIR" --head "$HEAD" --done "$SAID"
-
-Wrote reviews/pr-5349.md: 2 rounds, 2 findings, clean.

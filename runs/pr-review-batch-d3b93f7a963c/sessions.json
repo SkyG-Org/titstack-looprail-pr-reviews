@@ -1,0 +1,10 @@
+{
+  "item/fixer/review[1]": {
+    "agent": "fixer",
+    "id": "9e9cefd6-637d-4aa4-847f-135732259918",
+    "row": 0,
+    "provider": "claude",
+    "model": "opus",
+    "cwd": "work/pr-5349"
+  }
+}

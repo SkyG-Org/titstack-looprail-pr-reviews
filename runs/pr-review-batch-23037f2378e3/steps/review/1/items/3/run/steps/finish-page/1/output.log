@@ -1,5 +1,0 @@
-$ SAID='save them as a patch'; PR='5347'; TITLE='chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs'; DIR='work/pr-5347'; HEAD='fca5718c895e60cfa92cd98a0ea0c8594a50bd53'
-set -eu
-node tools/write-review.mjs --pr "$PR" --title "$TITLE" --dir "$DIR" --head "$HEAD" --done "$SAID"
-
-Wrote reviews/pr-5347.md: 1 round, 0 findings, clean.

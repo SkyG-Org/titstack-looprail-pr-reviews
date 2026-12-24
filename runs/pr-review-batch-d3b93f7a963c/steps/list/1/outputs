@@ -1,0 +1,76 @@
+{
+  "prs": [
+    {
+      "id": "5351",
+      "label": "#5351 fix(updates): keep unrelated policies in Windows Update reset",
+      "description": "by malinfossum, +196 -19, into main",
+      "group": "Ready for review",
+      "selected": false,
+      "pr": 5351,
+      "title": "fix(updates): keep unrelated policies in Windows Update reset",
+      "head": "d841bdbe61fd45c23285db6d795dac9d722772ef",
+      "base": "main",
+      "author": "malinfossum"
+    },
+    {
+      "id": "5349",
+      "label": "#5349 fix(win11creator): pass --scope machine when installing oscdimg",
+      "description": "by webdevsamran, +38 -5, into main",
+      "group": "Ready for review",
+      "selected": false,
+      "pr": 5349,
+      "title": "fix(win11creator): pass --scope machine when installing oscdimg",
+      "head": "3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450",
+      "base": "main",
+      "author": "webdevsamran"
+    },
+    {
+      "id": "5348",
+      "label": "#5348 chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs",
+      "description": "by app/dependabot, +3 -3, into main",
+      "group": "Ready for review",
+      "selected": false,
+      "pr": 5348,
+      "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs",
+      "head": "ea811ab2f50a0a9c24d622afe59b839daca12879",
+      "base": "main",
+      "author": "app/dependabot"
+    },
+    {
+      "id": "5347",
+      "label": "#5347 chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs",
+      "description": "by app/dependabot, +3 -16, into main",
+      "group": "Ready for review",
+      "selected": false,
+      "pr": 5347,
+      "title": "chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs",
+      "head": "fca5718c895e60cfa92cd98a0ea0c8594a50bd53",
+      "base": "main",
+      "author": "app/dependabot"
+    },
+    {
+      "id": "5346",
+      "label": "#5346 chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs",
+      "description": "by app/dependabot, +16 -28, into main",
+      "group": "Ready for review",
+      "selected": false,
+      "pr": 5346,
+      "title": "chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs",
+      "head": "5b8c9cd7540399b3687f1e2ccdefa0ab1cd4f1de",
+      "base": "main",
+      "author": "app/dependabot"
+    },
+    {
+      "id": "5343",
+      "label": "#5343 chore(deps): bump release-drafter/release-drafter from 7 to 8",
+      "description": "by app/dependabot, +1 -1, into main",
+      "group": "Ready for review",
+      "selected": false,
+      "pr": 5343,
+      "title": "chore(deps): bump release-drafter/release-drafter from 7 to 8",
+      "head": "f9dce19c0999bd90d533c0c7e6263715d9f78256",
+      "base": "main",
+      "author": "app/dependabot"
+    }
+  ]
+}

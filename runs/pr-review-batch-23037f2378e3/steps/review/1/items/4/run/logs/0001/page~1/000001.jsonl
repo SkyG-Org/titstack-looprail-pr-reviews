@@ -1,2 +1,0 @@
-{"v":1,"seq":187,"at":"2026-12-24T15:08:00.039798479Z","session":1,"source":"shell","kind":"call","step":"page","loop":1,"item":null,"block":"187","text":"node tools/write-review.mjs --pr '5346' --title 'chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs' --dir 'work/pr-5346' --head '5b8c9cd7540399b3687f1e2ccdefa0ab1cd4f1de'","data":{"index":0}}
-{"v":1,"seq":189,"at":"2026-12-24T15:08:00.130622151Z","session":1,"source":"shell","kind":"result","step":"page","loop":1,"item":null,"block":"187","text":"exit 0","data":{"index":0,"exit":0}}

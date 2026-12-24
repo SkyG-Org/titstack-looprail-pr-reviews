@@ -1,3 +1,0 @@
-$ jq -r '"raw=" + (.raw | to_entries | map(.value + { n: .key }) | tojson)' "$LOOPRAIL_STATE" >> "$LOOPRAIL_STATE_UPDATES"
-jq -r '"any=" + (.raw | length > 0 | tostring)' "$LOOPRAIL_STATE" >> "$LOOPRAIL_OUTPUTS"
-

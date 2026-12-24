@@ -1,7 +1,0 @@
-$ PR='5347'; DIR='work/pr-5347'; HEAD='fca5718c895e60cfa92cd98a0ea0c8594a50bd53'
-set -eu
-OUT="$PWD/reviews/pr-$PR.patch"
-git -C "$DIR" diff "$HEAD" > "$OUT"
-if [ -s "$OUT" ]; then echo "Saved reviews/pr-$PR.patch"; else rm "$OUT"; echo "The loop changed nothing, so there is no patch."; fi
-
-The loop changed nothing, so there is no patch.

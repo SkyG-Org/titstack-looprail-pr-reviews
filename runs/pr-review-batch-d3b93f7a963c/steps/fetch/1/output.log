@@ -1,0 +1,39 @@
+$ REPO='ChrisTitusTech/winutil'; JUDGE='agent'; MAX='6'; ASK='true'
+set -eu
+die() { echo "$1" >&2; exit 1; }
+OUT=$LOOPRAIL_OUTPUTS; SRC="$PWD/work/source.git"
+jq -c '.picked[]' "$LOOPRAIL_STATE" > "$OUT.picked"
+if [ ! -s "$OUT.picked" ]; then echo "No pull request was ticked."; echo '{"prs":[],"numbers":[]}' > "$OUT"; exit 0; fi
+while read -r J; do
+  D="work/pr-$(printf '%s\n' "$J" | jq -r .pr)"
+  [ ! -e "$D" ] || die "$D is still there from an earlier run. Move work/, reviews/ and runs/ aside first."
+done < "$OUT.picked"
+mkdir -p work reviews
+[ -d "$SRC" ] || git init -q --bare "$SRC"
+LIST=$(jq -r '"+refs/pull/\(.pr)/head:refs/pull/\(.pr)", "+refs/heads/\(.base):refs/heads/\(.base)"' "$OUT.picked" | sort -u)
+# Each pull request's head, and the current tip of each branch they go into.
+# shellcheck disable=SC2086
+GIT_TERMINAL_PROMPT=0 git -C "$SRC" -c credential.helper= fetch -q --no-tags "https://github.com/$REPO" $LIST
+: > "$OUT.items"
+while read -r J; do
+  PR=$(printf '%s\n' "$J" | jq -r .pr); TITLE=$(printf '%s\n' "$J" | jq -r .title)
+  WHO=$(printf '%s\n' "$J" | jq -r .author); BASE=$(printf '%s\n' "$J" | jq -r .base); SEEN=$(printf '%s\n' "$J" | jq -r .head)
+  SHA=$(git -C "$SRC" rev-parse "refs/pull/$PR")
+  [ "$SHA" = "$SEEN" ] || echo "Pull request $PR moved on since it was listed, from $(echo "$SEEN" | cut -c1-9): reviewing its new head."
+  D="work/pr-$PR"
+  git -C "$SRC" update-ref "refs/heads/pr-$PR" "$SHA"
+  # The clone's origin/HEAD names the branch the pull request goes into.
+  git -C "$SRC" symbolic-ref HEAD "refs/heads/$BASE"
+  git clone -q --no-tags --branch "pr-$PR" "$SRC" "$D"
+  # Fixes stay uncommitted, but a merge would need a name.
+  git -C "$D" config user.name "review loop"; git -C "$D" config user.email "review-loop@localhost"
+  echo "Pull request $PR by $WHO: $TITLE, at $(echo "$SHA" | cut -c1-9), into $BASE"
+  jq -nc --argjson pr "$PR" --arg title "$TITLE" --arg dir "$D" --arg with "$JUDGE" --argjson max "$MAX" --argjson ask "$ASK" \
+    '{ pr: $pr, title: $title, dir: $dir, judge_with: $with, max_rounds: $max, ask: $ask, coderabbit: false, remote_writes: false }' >> "$OUT.items"
+done < "$OUT.picked"
+jq -s '{ prs: ., numbers: map(.pr) }' "$OUT.items" > "$OUT"
+rm -f "$OUT.items" "$OUT.picked"
+
+Pull request 5351 by malinfossum: fix(updates): keep unrelated policies in Windows Update reset, at d841bdbe6, into main
+Pull request 5349 by webdevsamran: fix(win11creator): pass --scope machine when installing oscdimg, at 3cdcd984f, into main
+Pull request 5348 by app/dependabot: chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs, at ea811ab2f, into main

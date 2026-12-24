@@ -1,2 +1,0 @@
-$ node tools/write-review.mjs --pr '5343' --title 'chore(deps): bump release-drafter/release-drafter from 7 to 8' --dir 'work/pr-5343' --head 'f9dce19c0999bd90d533c0c7e6263715d9f78256'
-Wrote reviews/pr-5343.md: 1 round, 1 finding, still going.

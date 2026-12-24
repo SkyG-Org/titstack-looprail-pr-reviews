@@ -1,0 +1,2 @@
+{"v":1,"seq":194,"at":"2026-12-24T20:36:23.910336547Z","session":1,"source":"shell","kind":"call","step":"page","loop":1,"item":null,"block":"194","text":"node .agents/looprails/scripts/write-review.mjs --pr '5349' --title 'fix(win11creator): pass --scope machine when installing oscdimg' --dir 'work/pr-5349' --head '3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450'","data":{"index":0}}
+{"v":1,"seq":196,"at":"2026-12-24T20:36:23.985067989Z","session":1,"source":"shell","kind":"result","step":"page","loop":1,"item":null,"block":"194","text":"exit 0","data":{"index":0,"exit":0}}

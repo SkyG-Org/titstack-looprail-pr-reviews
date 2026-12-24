@@ -1,0 +1,3 @@
+findings=[]
+open=false
+told={"what":"checks","passed":true,"skipped":true,"said":"No checks to run."}

@@ -1,0 +1,8 @@
+Both findings are fixed in the working tree. I haven't run the Pester tests or Script Analyzer, because PowerShell isn't installed on this Linux host.
+
+- **Dialog (`functions/private/Invoke-WinUtilISO.ps1:693`):** I deleted the "non-administrator terminal" option. The dialog now says to run `winget install -e --id Microsoft.OSCDIMG --scope machine` from an elevated terminal, then gives the ADK link as before. A machine-scope install goes under `ProgramFiles\WinGet`, a folder `Find-WinUtilOscdimg` always searches. That holds even when WinUtil was elevated with a different account's credentials.
+- **Guide (`docs/src/content/docs/guides/win11creator.mdx`):** the note at line 96 and the troubleshooting row at line 147 now give the same elevated `--scope machine` command as the dialog.
+
+I didn't add a test, since this only changes message text. The existing Pester check looks for the `oscdimg Not Found` string, which is still there. Line endings in both files match HEAD. Nothing is committed.
+
+{"summary":"Both findings fixed. The oscdimg Not Found dialog in Invoke-WinUtilISO.ps1 no longer offers the non-administrator route, which fails when WinUtil was elevated with another account's credentials; it now leads with `winget install -e --id Microsoft.OSCDIMG --scope machine` from an elevated terminal, which installs to ProgramFiles\\WinGet where Find-WinUtilOscdimg looks. The win11creator.mdx guide note (line 96) and troubleshooting row (line 147) now give the same command. No finding was left alone. Pester was not run because PowerShell is not installed on this Linux host; the strings the existing test checks are unchanged."}

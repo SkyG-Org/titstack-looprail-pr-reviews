@@ -1,9 +1,0 @@
-{
-  "input_tokens": 4,
-  "output_tokens": 238,
-  "total_tokens": 87234,
-  "cached_read_tokens": 82052,
-  "cached_write_tokens": 4940,
-  "context_used": 45088,
-  "lower_bound": true
-}

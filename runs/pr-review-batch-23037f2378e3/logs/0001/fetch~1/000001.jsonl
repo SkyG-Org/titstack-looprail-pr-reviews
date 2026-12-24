@@ -1,2 +1,0 @@
-{"v":1,"seq":3,"at":"2026-12-24T15:05:01.816689223Z","session":1,"source":"shell","kind":"call","step":"fetch","loop":1,"item":null,"block":"3","text":"export JUDGE_WITH='agent' MAX_ROUNDS='6' ASK='true'\nsh tools/fetch-prs.sh 'ChrisTitusTech/winutil' '5351' '5349' '5348' '5347' '5346' '5343'\n","data":{"index":0}}
-{"v":1,"seq":11,"at":"2026-12-24T15:05:03.59357768Z","session":1,"source":"shell","kind":"result","step":"fetch","loop":1,"item":null,"block":"3","text":"exit 0","data":{"index":0,"exit":0}}

@@ -1,0 +1,571 @@
+{
+  "loop": "pr-review-batch",
+  "file": ".agents/looprails/pr-review-batch.toml",
+  "project": "/home/ari/Projects/SkyG/VideoMaking/looprails-pr-review",
+  "hash": "5bfa97245f286520668b19fca1223d9187d168a3edbc3e3f42c2f5f71820aa52",
+  "inputs": {
+    "ask": true,
+    "judge_with": "agent",
+    "limit": 50,
+    "max_rounds": 6,
+    "prs": [],
+    "repo": "ChrisTitusTech/winutil"
+  },
+  "started": "2026-12-24T20:34:35.274197365Z",
+  "finished": "2026-12-24T20:37:56.138305235Z",
+  "exit": 0,
+  "end": "passed",
+  "steps": [
+    {
+      "name": "list",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "prs": [
+          {
+            "author": "malinfossum",
+            "base": "main",
+            "description": "by malinfossum, +196 -19, into main",
+            "group": "Ready for review",
+            "head": "d841bdbe61fd45c23285db6d795dac9d722772ef",
+            "id": "5351",
+            "label": "#5351 fix(updates): keep unrelated policies in Windows Update reset",
+            "pr": 5351,
+            "selected": false,
+            "title": "fix(updates): keep unrelated policies in Windows Update reset"
+          },
+          {
+            "author": "webdevsamran",
+            "base": "main",
+            "description": "by webdevsamran, +38 -5, into main",
+            "group": "Ready for review",
+            "head": "3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450",
+            "id": "5349",
+            "label": "#5349 fix(win11creator): pass --scope machine when installing oscdimg",
+            "pr": 5349,
+            "selected": false,
+            "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+          },
+          {
+            "author": "app/dependabot",
+            "base": "main",
+            "description": "by app/dependabot, +3 -3, into main",
+            "group": "Ready for review",
+            "head": "ea811ab2f50a0a9c24d622afe59b839daca12879",
+            "id": "5348",
+            "label": "#5348 chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs",
+            "pr": 5348,
+            "selected": false,
+            "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+          },
+          {
+            "author": "app/dependabot",
+            "base": "main",
+            "description": "by app/dependabot, +3 -16, into main",
+            "group": "Ready for review",
+            "head": "fca5718c895e60cfa92cd98a0ea0c8594a50bd53",
+            "id": "5347",
+            "label": "#5347 chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs",
+            "pr": 5347,
+            "selected": false,
+            "title": "chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs"
+          },
+          {
+            "author": "app/dependabot",
+            "base": "main",
+            "description": "by app/dependabot, +16 -28, into main",
+            "group": "Ready for review",
+            "head": "5b8c9cd7540399b3687f1e2ccdefa0ab1cd4f1de",
+            "id": "5346",
+            "label": "#5346 chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs",
+            "pr": 5346,
+            "selected": false,
+            "title": "chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs"
+          },
+          {
+            "author": "app/dependabot",
+            "base": "main",
+            "description": "by app/dependabot, +1 -1, into main",
+            "group": "Ready for review",
+            "head": "f9dce19c0999bd90d533c0c7e6263715d9f78256",
+            "id": "5343",
+            "label": "#5343 chore(deps): bump release-drafter/release-drafter from 7 to 8",
+            "pr": 5343,
+            "selected": false,
+            "title": "chore(deps): bump release-drafter/release-drafter from 7 to 8"
+          }
+        ]
+      },
+      "started": "2026-12-24T20:34:35.29409253Z",
+      "finished": "2026-12-24T20:34:36.16563428Z",
+      "input": "Lists the repository's open pull requests with gh, one option each to tick.",
+      "output": "prs=[map[author:malinfossum base:main description:by malinfossum, +196 -19, into main group:Ready fo...",
+      "files": {
+        "commands": [
+          "REPO='ChrisTitusTech/winutil'; LIMIT='50'\nset -- \nset -eu\ndie() { echo \"$1\" \u003e\u00262; exit 1; }\nfor t in git jq gh; do command -v $t \u003e /dev/null || die \"$t is not installed. Enter the dev shell first: nix develop\"; done\ngh auth status \u003e /dev/null 2\u003e\u00261 || die \"gh is not signed in. Run: gh auth login\"\nPRE=$(printf '%s\\n' \"$@\" | jq -sc .)\ngh pr list -R \"$REPO\" --state open --limit \"$LIMIT\" --json number,title,author,headRefOid,baseRefName,isDraft,additions,deletions \u003e \"$LOOPRAIL_OUTPUTS.list\"\njq --argjson pre \"$PRE\" '{ prs: [.[] | {\n    id: (.number | tostring), label: \"#\\(.number) \\(.title)\",\n    description: \"by \\(.author.login), +\\(.additions) -\\(.deletions), into \\(.baseRefName)\",\n    group: (if .isDraft then \"Drafts\" else \"Ready for review\" end), selected: (.number as $n | $pre | index($n) != null),\n    pr: .number, title, head: .headRefOid, base: .baseRefName, author: .author.login }] }' \"$LOOPRAIL_OUTPUTS.list\" \u003e \"$LOOPRAIL_OUTPUTS\"\njq -r '.prs[] | \"\\(if .selected then \"[x]\" else \"[ ]\" end) \\(.label)  (\\(.description))\"' \"$LOOPRAIL_OUTPUTS\"\njq -r --argjson pre \"$PRE\" '[.[].number] as $open | $pre[] | select(. as $n | $open | index($n) | not) | \"Pull request \\(.) is not among the open ones listed, so it is not ticked.\"' \"$LOOPRAIL_OUTPUTS.list\" \u003e\u00262\nrm -f \"$LOOPRAIL_OUTPUTS.list\"\n"
+        ]
+      }
+    },
+    {
+      "name": "pick",
+      "kind": "human",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "answer": [
+          {
+            "author": "malinfossum",
+            "base": "main",
+            "description": "by malinfossum, +196 -19, into main",
+            "group": "Ready for review",
+            "head": "d841bdbe61fd45c23285db6d795dac9d722772ef",
+            "id": "5351",
+            "label": "#5351 fix(updates): keep unrelated policies in Windows Update reset",
+            "pr": 5351,
+            "selected": false,
+            "title": "fix(updates): keep unrelated policies in Windows Update reset"
+          },
+          {
+            "author": "webdevsamran",
+            "base": "main",
+            "description": "by webdevsamran, +38 -5, into main",
+            "group": "Ready for review",
+            "head": "3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450",
+            "id": "5349",
+            "label": "#5349 fix(win11creator): pass --scope machine when installing oscdimg",
+            "pr": 5349,
+            "selected": false,
+            "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+          },
+          {
+            "author": "app/dependabot",
+            "base": "main",
+            "description": "by app/dependabot, +3 -3, into main",
+            "group": "Ready for review",
+            "head": "ea811ab2f50a0a9c24d622afe59b839daca12879",
+            "id": "5348",
+            "label": "#5348 chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs",
+            "pr": 5348,
+            "selected": false,
+            "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+          }
+        ]
+      },
+      "started": "2026-12-24T20:34:36.179468595Z",
+      "finished": "2026-12-24T20:34:39.908228291Z",
+      "input": "Which open pull requests of {{ inputs.repo }} should be reviewed? Each one gets its own copy of the ...",
+      "output": "answer=[map[author:malinfossum base:main description:by malinfossum, +196 -19, into main group:Ready..."
+    },
+    {
+      "name": "fetch",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "numbers": [
+          5351,
+          5349,
+          5348
+        ],
+        "prs": [
+          {
+            "ask": true,
+            "coderabbit": false,
+            "dir": "work/pr-5351",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5351,
+            "remote_writes": false,
+            "title": "fix(updates): keep unrelated policies in Windows Update reset"
+          },
+          {
+            "ask": true,
+            "coderabbit": false,
+            "dir": "work/pr-5349",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5349,
+            "remote_writes": false,
+            "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+          },
+          {
+            "ask": true,
+            "coderabbit": false,
+            "dir": "work/pr-5348",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5348,
+            "remote_writes": false,
+            "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+          }
+        ]
+      },
+      "started": "2026-12-24T20:34:39.922230069Z",
+      "finished": "2026-12-24T20:34:41.468351289Z",
+      "input": "Gets each pull request you ticked at its head, in a folder of its own that cannot push to GitHub, an...",
+      "output": "numbers=[5351 5349 5348]; prs=[map[ask:true coderabbit:false dir:work/pr-5351 judge_with:agent max_r...",
+      "files": {
+        "commands": [
+          "REPO='ChrisTitusTech/winutil'; JUDGE='agent'; MAX='6'; ASK='true'\nset -eu\ndie() { echo \"$1\" \u003e\u00262; exit 1; }\nOUT=$LOOPRAIL_OUTPUTS; SRC=\"$PWD/work/source.git\"\njq -c '.picked[]' \"$LOOPRAIL_STATE\" \u003e \"$OUT.picked\"\nif [ ! -s \"$OUT.picked\" ]; then echo \"No pull request was ticked.\"; echo '{\"prs\":[],\"numbers\":[]}' \u003e \"$OUT\"; exit 0; fi\nwhile read -r J; do\n  D=\"work/pr-$(printf '%s\\n' \"$J\" | jq -r .pr)\"\n  [ ! -e \"$D\" ] || die \"$D is still there from an earlier run. Move work/, reviews/ and runs/ aside first.\"\ndone \u003c \"$OUT.picked\"\nmkdir -p work reviews\n[ -d \"$SRC\" ] || git init -q --bare \"$SRC\"\nLIST=$(jq -r '\"+refs/pull/\\(.pr)/head:refs/pull/\\(.pr)\", \"+refs/heads/\\(.base):refs/heads/\\(.base)\"' \"$OUT.picked\" | sort -u)\n# Each pull request's head, and the current tip of each branch they go into.\n# shellcheck disable=SC2086\nGIT_TERMINAL_PROMPT=0 git -C \"$SRC\" -c credential.helper= fetch -q --no-tags \"https://github.com/$REPO\" $LIST\n: \u003e \"$OUT.items\"\nwhile read -r J; do\n  PR=$(printf '%s\\n' \"$J\" | jq -r .pr); TITLE=$(printf '%s\\n' \"$J\" | jq -r .title)\n  WHO=$(printf '%s\\n' \"$J\" | jq -r .author); BASE=$(printf '%s\\n' \"$J\" | jq -r .base); SEEN=$(printf '%s\\n' \"$J\" | jq -r .head)\n  SHA=$(git -C \"$SRC\" rev-parse \"refs/pull/$PR\")\n  [ \"$SHA\" = \"$SEEN\" ] || echo \"Pull request $PR moved on since it was listed, from $(echo \"$SEEN\" | cut -c1-9): reviewing its new head.\"\n  D=\"work/pr-$PR\"\n  git -C \"$SRC\" update-ref \"refs/heads/pr-$PR\" \"$SHA\"\n  # The clone's origin/HEAD names the branch the pull request goes into.\n  git -C \"$SRC\" symbolic-ref HEAD \"refs/heads/$BASE\"\n  git clone -q --no-tags --branch \"pr-$PR\" \"$SRC\" \"$D\"\n  # Fixes stay uncommitted, but a merge would need a name.\n  git -C \"$D\" config user.name \"review loop\"; git -C \"$D\" config user.email \"review-loop@localhost\"\n  echo \"Pull request $PR by $WHO: $TITLE, at $(echo \"$SHA\" | cut -c1-9), into $BASE\"\n  jq -nc --argjson pr \"$PR\" --arg title \"$TITLE\" --arg dir \"$D\" --arg with \"$JUDGE\" --argjson max \"$MAX\" --argjson ask \"$ASK\" \\\n    '{ pr: $pr, title: $title, dir: $dir, judge_with: $with, max_rounds: $max, ask: $ask, coderabbit: false, remote_writes: false }' \u003e\u003e \"$OUT.items\"\ndone \u003c \"$OUT.picked\"\njq -s '{ prs: ., numbers: map(.pr) }' \"$OUT.items\" \u003e \"$OUT\"\nrm -f \"$OUT.items\" \"$OUT.picked\"\n"
+        ]
+      }
+    },
+    {
+      "name": "review",
+      "kind": "looprail",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "entries": [
+        {
+          "ask": true,
+          "coderabbit": false,
+          "dir": "work/pr-5351",
+          "history": [],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5351,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is d841bdbe61fd45c23285db6d795dac9d722772ef. Uncommitted fixes:\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "No checks to run.",
+              "skipped": true,
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 1,
+              "what": "verdicts"
+            }
+          ],
+          "title": "fix(updates): keep unrelated policies in Windows Update reset"
+        },
+        {
+          "ask": true,
+          "coderabbit": false,
+          "dir": "work/pr-5349",
+          "history": [
+            {
+              "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+              "reason": "The guide at win11creator.mdx:96 and the troubleshooting row at :147 still give only the plain `winget install -e --id Microsoft.OSCDIMG`. The change says that command fails from an elevated terminal, and the dialog at Invoke-WinUtilISO.ps1:693 now gives different instructions. AGENTS.md section 10 asks for the guide to be updated with user-facing text like this.",
+              "round": 1,
+              "severity": "should",
+              "source": "skeptic",
+              "title": "User guide still tells users to run the plain winget command the change says fails when elevated"
+            },
+            {
+              "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+              "reason": "Find-WinUtilOscdimg only searches the elevated process's PATH, its $env:LOCALAPPDATA WinGet folders, the Windows Kits (ADK) folders and ProgramFiles\\WinGet. A user who elevated with another account's credentials and follows the first, non-administrator option installs into their own profile, which is never searched, so the retry fails the same way. The dialog should lead with the elevated --scope machine route.",
+              "round": 1,
+              "severity": "should",
+              "source": "skeptic",
+              "title": "New 'non-administrator terminal' advice cannot work when WinUtil was elevated with another account's credentials"
+            }
+          ],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5349,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is 3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450. Uncommitted fixes:\n docs/src/content/docs/guides/win11creator.mdx | 4 ++--\n functions/private/Invoke-WinUtilISO.ps1       | 2 +-\n 2 files changed, 3 insertions(+), 3 deletions(-)\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "No checks to run.",
+              "skipped": true,
+              "what": "checks"
+            },
+            {
+              "items": [
+                {
+                  "body": "The change says WinGet refuses a user-scope portable install from an administrator context, and rewrites the oscdimg dialog to say: use a non-administrator terminal, or add --scope machine in an elevated terminal. The user guide was not updated. docs/src/content/docs/guides/win11creator.mdx line 96 still says 'If that fails, install it manually: `winget install -e --id Microsoft.OSCDIMG`', and the troubleshooting row at line 147 says 'Run `winget install -e --id Microsoft.OSCDIMG` then retry', with no caveat about scope or elevation. A user who follows the guide from an elevated terminal (WinUtil's own context) hits the same refusal the change describes, and the guide and the dialog now give different instructions. AGENTS.md section 10 asks for docs/guides to be updated when user-facing behaviour changes, and this change edits user-facing text.",
+                  "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+                  "reason": "The guide at win11creator.mdx:96 and the troubleshooting row at :147 still give only the plain `winget install -e --id Microsoft.OSCDIMG`. The change says that command fails from an elevated terminal, and the dialog at Invoke-WinUtilISO.ps1:693 now gives different instructions. AGENTS.md section 10 asks for the guide to be updated with user-facing text like this.",
+                  "severity": "should",
+                  "source": "skeptic",
+                  "title": "User guide still tells users to run the plain winget command the change says fails when elevated"
+                },
+                {
+                  "body": "Take a standard user who starts WinUtil by typing admin credentials at the UAC prompt. WinUtil then runs as the admin account, so $env:LOCALAPPDATA and the user PATH it sees belong to the admin. The new dialog text (Invoke-WinUtilISO.ps1:693) tells this user to run `winget install -e --id Microsoft.OSCDIMG` from a non-administrator terminal. That installs into the standard user's %LOCALAPPDATA%\\Microsoft\\WinGet\\Packages and Links. On retry, Find-WinUtilOscdimg (lines 778-812) checks the elevated process's PATH, the ADK folders, the admin's $env:LOCALAPPDATA\\Microsoft\\WinGet\\{Packages,Links} and the machine-wide ProgramFiles\\WinGet folders. It never looks in the standard user's profile, so the export fails again with the same 'oscdimg Not Found' dialog. Only the second option (--scope machine elevated) works for this setup, but the dialog presents the non-admin route first, with nothing to say it may not apply.",
+                  "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+                  "reason": "Find-WinUtilOscdimg only searches the elevated process's PATH, its $env:LOCALAPPDATA WinGet folders, the Windows Kits (ADK) folders and ProgramFiles\\WinGet. A user who elevated with another account's credentials and follows the first, non-administrator option installs into their own profile, which is never searched, so the retry fails the same way. The dialog should lead with the elevated --scope machine route.",
+                  "severity": "should",
+                  "source": "skeptic",
+                  "title": "New 'non-administrator terminal' advice cannot work when WinUtil was elevated with another account's credentials"
+                }
+              ],
+              "round": 1,
+              "what": "verdicts"
+            },
+            {
+              "passed": true,
+              "said": "No checks to run.",
+              "skipped": true,
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 2,
+              "what": "verdicts"
+            }
+          ],
+          "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+        },
+        {
+          "ask": true,
+          "coderabbit": false,
+          "dir": "work/pr-5348",
+          "history": [],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5348,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is ea811ab2f50a0a9c24d622afe59b839daca12879. Uncommitted fixes:\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "No checks to run.",
+              "skipped": true,
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 1,
+              "what": "verdicts"
+            }
+          ],
+          "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+        }
+      ],
+      "items": [
+        {
+          "index": 0,
+          "status": "passed",
+          "outputs": {
+            "history": [],
+            "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is d841bdbe61fd45c23285db6d795dac9d722772ef. Uncommitted fixes:\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "No checks to run.",
+                "skipped": true,
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 1,
+                "what": "verdicts"
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "outputs": {
+            "history": [
+              {
+                "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+                "reason": "The guide at win11creator.mdx:96 and the troubleshooting row at :147 still give only the plain `winget install -e --id Microsoft.OSCDIMG`. The change says that command fails from an elevated terminal, and the dialog at Invoke-WinUtilISO.ps1:693 now gives different instructions. AGENTS.md section 10 asks for the guide to be updated with user-facing text like this.",
+                "round": 1,
+                "severity": "should",
+                "source": "skeptic",
+                "title": "User guide still tells users to run the plain winget command the change says fails when elevated"
+              },
+              {
+                "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+                "reason": "Find-WinUtilOscdimg only searches the elevated process's PATH, its $env:LOCALAPPDATA WinGet folders, the Windows Kits (ADK) folders and ProgramFiles\\WinGet. A user who elevated with another account's credentials and follows the first, non-administrator option installs into their own profile, which is never searched, so the retry fails the same way. The dialog should lead with the elevated --scope machine route.",
+                "round": 1,
+                "severity": "should",
+                "source": "skeptic",
+                "title": "New 'non-administrator terminal' advice cannot work when WinUtil was elevated with another account's credentials"
+              }
+            ],
+            "report": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is 3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450. Uncommitted fixes:\n docs/src/content/docs/guides/win11creator.mdx | 4 ++--\n functions/private/Invoke-WinUtilISO.ps1       | 2 +-\n 2 files changed, 3 insertions(+), 3 deletions(-)\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "No checks to run.",
+                "skipped": true,
+                "what": "checks"
+              },
+              {
+                "items": [
+                  {
+                    "body": "The change says WinGet refuses a user-scope portable install from an administrator context, and rewrites the oscdimg dialog to say: use a non-administrator terminal, or add --scope machine in an elevated terminal. The user guide was not updated. docs/src/content/docs/guides/win11creator.mdx line 96 still says 'If that fails, install it manually: `winget install -e --id Microsoft.OSCDIMG`', and the troubleshooting row at line 147 says 'Run `winget install -e --id Microsoft.OSCDIMG` then retry', with no caveat about scope or elevation. A user who follows the guide from an elevated terminal (WinUtil's own context) hits the same refusal the change describes, and the guide and the dialog now give different instructions. AGENTS.md section 10 asks for docs/guides to be updated when user-facing behaviour changes, and this change edits user-facing text.",
+                    "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+                    "reason": "The guide at win11creator.mdx:96 and the troubleshooting row at :147 still give only the plain `winget install -e --id Microsoft.OSCDIMG`. The change says that command fails from an elevated terminal, and the dialog at Invoke-WinUtilISO.ps1:693 now gives different instructions. AGENTS.md section 10 asks for the guide to be updated with user-facing text like this.",
+                    "severity": "should",
+                    "source": "skeptic",
+                    "title": "User guide still tells users to run the plain winget command the change says fails when elevated"
+                  },
+                  {
+                    "body": "Take a standard user who starts WinUtil by typing admin credentials at the UAC prompt. WinUtil then runs as the admin account, so $env:LOCALAPPDATA and the user PATH it sees belong to the admin. The new dialog text (Invoke-WinUtilISO.ps1:693) tells this user to run `winget install -e --id Microsoft.OSCDIMG` from a non-administrator terminal. That installs into the standard user's %LOCALAPPDATA%\\Microsoft\\WinGet\\Packages and Links. On retry, Find-WinUtilOscdimg (lines 778-812) checks the elevated process's PATH, the ADK folders, the admin's $env:LOCALAPPDATA\\Microsoft\\WinGet\\{Packages,Links} and the machine-wide ProgramFiles\\WinGet folders. It never looks in the standard user's profile, so the export fails again with the same 'oscdimg Not Found' dialog. Only the second option (--scope machine elevated) works for this setup, but the dialog presents the non-admin route first, with nothing to say it may not apply.",
+                    "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+                    "reason": "Find-WinUtilOscdimg only searches the elevated process's PATH, its $env:LOCALAPPDATA WinGet folders, the Windows Kits (ADK) folders and ProgramFiles\\WinGet. A user who elevated with another account's credentials and follows the first, non-administrator option installs into their own profile, which is never searched, so the retry fails the same way. The dialog should lead with the elevated --scope machine route.",
+                    "severity": "should",
+                    "source": "skeptic",
+                    "title": "New 'non-administrator terminal' advice cannot work when WinUtil was elevated with another account's credentials"
+                  }
+                ],
+                "round": 1,
+                "what": "verdicts"
+              },
+              {
+                "passed": true,
+                "said": "No checks to run.",
+                "skipped": true,
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 2,
+                "what": "verdicts"
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "outputs": {
+            "history": [],
+            "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is ea811ab2f50a0a9c24d622afe59b839daca12879. Uncommitted fixes:\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "No checks to run.",
+                "skipped": true,
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 1,
+                "what": "verdicts"
+              }
+            ]
+          }
+        }
+      ],
+      "started": "2026-12-24T20:34:41.489799261Z",
+      "finished": "2026-12-24T20:37:56.013914854Z",
+      "input": "runs .agents/looprails/pr-review.toml [needs fetch]",
+      "output": "3 items"
+    },
+    {
+      "name": "overview",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "result": "3 of 3 pull requests came back clean"
+      },
+      "started": "2026-12-24T20:37:56.028175686Z",
+      "finished": "2026-12-24T20:37:56.118076779Z",
+      "input": "Writes reviews/README.md: every pull request, its rounds, what was found and fixed, with a link to i...",
+      "output": "result=3 of 3 pull requests came back clean",
+      "files": {
+        "commands": [
+          "node .agents/looprails/scripts/write-overview.mjs '5351' '5349' '5348'"
+        ]
+      }
+    }
+  ],
+  "limits": {
+    "agent.agy": {
+      "max": 4,
+      "in_use": 0
+    },
+    "agent.claude-agent-acp": {
+      "max": 4,
+      "in_use": 0
+    },
+    "shell": {
+      "max": 2,
+      "in_use": 0
+    }
+  },
+  "each": {
+    "review": [
+      {
+        "ask": true,
+        "coderabbit": false,
+        "dir": "work/pr-5351",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5351,
+        "remote_writes": false,
+        "title": "fix(updates): keep unrelated policies in Windows Update reset"
+      },
+      {
+        "ask": true,
+        "coderabbit": false,
+        "dir": "work/pr-5349",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5349,
+        "remote_writes": false,
+        "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+      },
+      {
+        "ask": true,
+        "coderabbit": false,
+        "dir": "work/pr-5348",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5348,
+        "remote_writes": false,
+        "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+      }
+    ]
+  },
+  "state": {
+    "picked": [
+      {
+        "author": "malinfossum",
+        "base": "main",
+        "description": "by malinfossum, +196 -19, into main",
+        "group": "Ready for review",
+        "head": "d841bdbe61fd45c23285db6d795dac9d722772ef",
+        "id": "5351",
+        "label": "#5351 fix(updates): keep unrelated policies in Windows Update reset",
+        "pr": 5351,
+        "selected": false,
+        "title": "fix(updates): keep unrelated policies in Windows Update reset"
+      },
+      {
+        "author": "webdevsamran",
+        "base": "main",
+        "description": "by webdevsamran, +38 -5, into main",
+        "group": "Ready for review",
+        "head": "3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450",
+        "id": "5349",
+        "label": "#5349 fix(win11creator): pass --scope machine when installing oscdimg",
+        "pr": 5349,
+        "selected": false,
+        "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+      },
+      {
+        "author": "app/dependabot",
+        "base": "main",
+        "description": "by app/dependabot, +3 -3, into main",
+        "group": "Ready for review",
+        "head": "ea811ab2f50a0a9c24d622afe59b839daca12879",
+        "id": "5348",
+        "label": "#5348 chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs",
+        "pr": 5348,
+        "selected": false,
+        "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+      }
+    ]
+  },
+  "outputs": {
+    "result": "3 of 3 pull requests came back clean"
+  }
+}

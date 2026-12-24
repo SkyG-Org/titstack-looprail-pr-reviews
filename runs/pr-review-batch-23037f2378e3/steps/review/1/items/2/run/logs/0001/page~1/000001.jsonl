@@ -1,2 +1,0 @@
-{"v":1,"seq":151,"at":"2026-12-24T15:07:48.037521475Z","session":1,"source":"shell","kind":"call","step":"page","loop":1,"item":null,"block":"151","text":"node tools/write-review.mjs --pr '5348' --title 'chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs' --dir 'work/pr-5348' --head 'ea811ab2f50a0a9c24d622afe59b839daca12879'","data":{"index":0}}
-{"v":1,"seq":153,"at":"2026-12-24T15:07:48.123199452Z","session":1,"source":"shell","kind":"result","step":"page","loop":1,"item":null,"block":"151","text":"exit 0","data":{"index":0,"exit":0}}

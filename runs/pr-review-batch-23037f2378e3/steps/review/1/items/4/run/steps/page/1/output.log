@@ -1,2 +1,0 @@
-$ node tools/write-review.mjs --pr '5346' --title 'chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs' --dir 'work/pr-5346' --head '5b8c9cd7540399b3687f1e2ccdefa0ab1cd4f1de'
-Wrote reviews/pr-5346.md: 1 round, 0 findings, clean.

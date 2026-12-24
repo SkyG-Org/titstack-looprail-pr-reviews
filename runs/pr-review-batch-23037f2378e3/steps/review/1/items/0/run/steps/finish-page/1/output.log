@@ -1,5 +1,0 @@
-$ SAID='save them as a patch'; PR='5351'; TITLE='fix(updates): keep unrelated policies in Windows Update reset'; DIR='work/pr-5351'; HEAD='d841bdbe61fd45c23285db6d795dac9d722772ef'
-set -eu
-node tools/write-review.mjs --pr "$PR" --title "$TITLE" --dir "$DIR" --head "$HEAD" --done "$SAID"
-
-Wrote reviews/pr-5351.md: 1 round, 0 findings, clean.

@@ -1,0 +1,39 @@
+{
+  "prs": [
+    {
+      "pr": 5351,
+      "title": "fix(updates): keep unrelated policies in Windows Update reset",
+      "dir": "work/pr-5351",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    },
+    {
+      "pr": 5349,
+      "title": "fix(win11creator): pass --scope machine when installing oscdimg",
+      "dir": "work/pr-5349",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    },
+    {
+      "pr": 5348,
+      "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs",
+      "dir": "work/pr-5348",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    }
+  ],
+  "numbers": [
+    5351,
+    5349,
+    5348
+  ]
+}

@@ -1,0 +1,1 @@
+{"v":1,"seq":170,"at":"2026-12-24T20:36:02.122750407Z","session":1,"source":"looprail","kind":"state","step":"keep","loop":1,"item":null,"block":"","text":"set decision \"leave them in the checkout\"","data":{"op":"set","name":"decision","value":"leave them in the checkout"}}

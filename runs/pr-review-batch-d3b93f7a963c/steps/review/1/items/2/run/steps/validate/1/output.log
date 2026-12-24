@@ -1,0 +1,17 @@
+$ CHECK=''
+LOG="$LOOPRAIL_OUTPUTS.log"
+if [ -z "$CHECK" ]; then
+  echo "No checks to run."
+  printf '%s\n' findings=[] open=false 'told={"what":"checks","passed":true,"skipped":true,"said":"No checks to run."}' >> "$LOOPRAIL_OUTPUTS"
+elif sh -c "$CHECK" > "$LOG" 2>&1; then
+  printf '%s\n' findings=[] open=false >> "$LOOPRAIL_OUTPUTS"
+  tail -n 1 "$LOG" | jq -Rrc '"told=" + ({ what: "checks", passed: true, said: . } | tojson)' >> "$LOOPRAIL_OUTPUTS"
+else
+  tail -c 8000 "$LOG"
+  tail -c 8000 "$LOG" | jq -Rrsc --arg c "$CHECK" '"findings=" + ([{ title: "The checks fail", severity: "blocker", body: ("`" + $c + "` fails. The end of its output:\n\n" + .) }] | tojson)' >> "$LOOPRAIL_OUTPUTS"
+  tail -n 1 "$LOG" | jq -Rrc '"told=" + ({ what: "checks", passed: false, said: . } | tojson)' >> "$LOOPRAIL_OUTPUTS"
+  echo open=true >> "$LOOPRAIL_OUTPUTS"
+  exit 1
+fi
+
+No checks to run.

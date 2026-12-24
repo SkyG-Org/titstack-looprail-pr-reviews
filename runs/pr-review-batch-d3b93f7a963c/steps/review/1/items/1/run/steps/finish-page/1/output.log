@@ -1,0 +1,7 @@
+$ SAID='leave them in the checkout'; PR='5349'; TITLE='fix(win11creator): pass --scope machine when installing oscdimg'; DIR='work/pr-5349'; HEAD='3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450'
+set -eu
+node .agents/looprails/scripts/write-review.mjs --pr "$PR" --title "$TITLE" --dir "$DIR" --head "$HEAD" --done "$SAID"
+
+warning: in the working copy of 'functions/private/Invoke-WinUtilISO.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'functions/private/Invoke-WinUtilISO.ps1', LF will be replaced by CRLF the next time Git touches it
+Wrote reviews/pr-5349.md: 2 rounds, 2 findings, clean.

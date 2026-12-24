@@ -1,0 +1,23 @@
+$ REPO='ChrisTitusTech/winutil'; LIMIT='50'
+set -- 
+set -eu
+die() { echo "$1" >&2; exit 1; }
+for t in git jq gh; do command -v $t > /dev/null || die "$t is not installed. Enter the dev shell first: nix develop"; done
+gh auth status > /dev/null 2>&1 || die "gh is not signed in. Run: gh auth login"
+PRE=$(printf '%s\n' "$@" | jq -sc .)
+gh pr list -R "$REPO" --state open --limit "$LIMIT" --json number,title,author,headRefOid,baseRefName,isDraft,additions,deletions > "$LOOPRAIL_OUTPUTS.list"
+jq --argjson pre "$PRE" '{ prs: [.[] | {
+    id: (.number | tostring), label: "#\(.number) \(.title)",
+    description: "by \(.author.login), +\(.additions) -\(.deletions), into \(.baseRefName)",
+    group: (if .isDraft then "Drafts" else "Ready for review" end), selected: (.number as $n | $pre | index($n) != null),
+    pr: .number, title, head: .headRefOid, base: .baseRefName, author: .author.login }] }' "$LOOPRAIL_OUTPUTS.list" > "$LOOPRAIL_OUTPUTS"
+jq -r '.prs[] | "\(if .selected then "[x]" else "[ ]" end) \(.label)  (\(.description))"' "$LOOPRAIL_OUTPUTS"
+jq -r --argjson pre "$PRE" '[.[].number] as $open | $pre[] | select(. as $n | $open | index($n) | not) | "Pull request \(.) is not among the open ones listed, so it is not ticked."' "$LOOPRAIL_OUTPUTS.list" >&2
+rm -f "$LOOPRAIL_OUTPUTS.list"
+
+[ ] #5351 fix(updates): keep unrelated policies in Windows Update reset  (by malinfossum, +196 -19, into main)
+[ ] #5349 fix(win11creator): pass --scope machine when installing oscdimg  (by webdevsamran, +38 -5, into main)
+[ ] #5348 chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs  (by app/dependabot, +3 -3, into main)
+[ ] #5347 chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs  (by app/dependabot, +3 -16, into main)
+[ ] #5346 chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs  (by app/dependabot, +16 -28, into main)
+[ ] #5343 chore(deps): bump release-drafter/release-drafter from 7 to 8  (by app/dependabot, +1 -1, into main)

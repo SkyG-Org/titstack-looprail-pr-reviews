@@ -1,0 +1,2 @@
+{"v":1,"seq":150,"at":"2026-12-24T20:35:15.454134984Z","session":1,"source":"shell","kind":"call","step":"clean","loop":1,"item":null,"block":"150","text":"jq -r '.findings[] | \"[\\(.severity)] \\(.title)\"' \"$LOOPRAIL_STATE\"\njq -e '.findings | length == 0' \"$LOOPRAIL_STATE\" \u003e /dev/null\n","data":{"index":0}}
+{"v":1,"seq":152,"at":"2026-12-24T20:35:15.462211357Z","session":1,"source":"shell","kind":"result","step":"clean","loop":1,"item":null,"block":"150","text":"exit 0","data":{"index":0,"exit":0}}

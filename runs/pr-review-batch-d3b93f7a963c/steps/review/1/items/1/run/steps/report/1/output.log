@@ -1,0 +1,41 @@
+$ PR='5349'; WRITES='false'; ROUNDS='2'; BASE='aae45786e58737aa1eb8d6694d20100178a07895'
+set -eu
+D="$LOOPRAIL_OUTPUTS.d"; mkdir -p "$D"; : > "$D/left"
+SHA=$(git rev-parse HEAD)
+if [ "$WRITES" != true ]; then
+  { echo "Clean locally. Rounds run: $ROUNDS. Nothing was committed or pushed."
+    echo "HEAD is $SHA. Uncommitted fixes:"; git diff --stat; } > "$D/text"
+  CLEAN=false
+else
+  for _ in 1 2 3 4 5 6; do
+    gh pr view "$PR" --json url,isDraft,mergeable,mergeStateStatus,reviewDecision,headRefOid > "$D/pr"
+    jq -e '.mergeable != "UNKNOWN" and .mergeStateStatus != "UNKNOWN"' "$D/pr" > /dev/null && break
+    sleep 5
+  done
+  OWNER=$(jq -r '.url | split("/")[3]' "$D/pr"); NAME=$(jq -r '.url | split("/")[4]' "$D/pr")
+  OPEN=$(gh api graphql --paginate -f o="$OWNER" -f r="$NAME" -F n="$PR" -f query='query($o: String!, $r: String!, $n: Int!, $endCursor: String) {
+    repository(owner: $o, name: $r) { pullRequest(number: $n) { reviewThreads(first: 100, after: $endCursor) { pageInfo { hasNextPage endCursor } nodes { isResolved } } } } }' \
+    | jq -s '[.[].data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)] | length')
+  [ -z "$(git status --porcelain)" ] || echo "The worktree has uncommitted changes." >> "$D/left"
+  jq -r --arg sha "$SHA" --argjson open "$OPEN" '
+    (if .headRefOid != $sha then "The pull request is at \(.headRefOid), not at the commit reviewed here." else empty end),
+    (if .isDraft then "It is still a draft." else empty end),
+    (if $open > 0 then "Open review threads: \($open)." else empty end),
+    (if .reviewDecision == "REVIEW_REQUIRED" then "It needs an approving review." elif .reviewDecision == "CHANGES_REQUESTED" then "A reviewer asked for changes and has to look again." else empty end),
+    (if .mergeable != "MERGEABLE" then "GitHub says it cannot be merged: \(.mergeable)." else empty end),
+    (if (.mergeStateStatus | IN("CLEAN", "HAS_HOOKS")) or .isDraft or .reviewDecision == "REVIEW_REQUIRED" or .reviewDecision == "CHANGES_REQUESTED" then empty else "GitHub says its merge state is \(.mergeStateStatus)." end)' "$D/pr" >> "$D/left"
+  if [ -s "$D/left" ]; then CLEAN=false; echo "Not ready to merge yet." > "$D/text"; else CLEAN=true; echo "Clean and approved." > "$D/text"; fi
+  # His last step: a clean pull request waits for his own approval and merge.
+  if [ "$(cat "$D/left")" = "It needs an approving review." ]; then echo "Clean. All it still needs is an approving review." > "$D/text"; : > "$D/left"; fi
+  { jq -r .url "$D/pr"; echo "Commit $SHA. Rounds run: $ROUNDS."; sed 's/^/- /' "$D/left"; } >> "$D/text"
+fi
+jq -r 'if (.notes | length) > 0 then "Notes:", (.notes | unique[] | "- " + .) else empty end' "$LOOPRAIL_STATE" >> "$D/text"
+cat "$D/text"
+jq -n --rawfile t "$D/text" --argjson c "$CLEAN" '{ text: $t, clean: $c }' > "$LOOPRAIL_OUTPUTS"
+
+warning: in the working copy of 'functions/private/Invoke-WinUtilISO.ps1', LF will be replaced by CRLF the next time Git touches it
+Clean locally. Rounds run: 2. Nothing was committed or pushed.
+HEAD is 3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450. Uncommitted fixes:
+ docs/src/content/docs/guides/win11creator.mdx | 4 ++--
+ functions/private/Invoke-WinUtilISO.ps1       | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
