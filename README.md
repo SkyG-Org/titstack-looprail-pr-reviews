@@ -1,4 +1,4 @@
-# Looprail Version of the PR Review By Titstack
+# [Looprails](https://looprails.io/) Version of the PR Review By Titstack
 
 This repo contains the looprail version of the [titstack pr-readiness](https://github.com/ChrisTitusTech/titstack/tree/main/.agents/skills/pr-readiness).
 
@@ -27,3 +27,9 @@ It's simply here to provide an example for how such complex workflows work in lo
 - [.agents/looprails](.agents/looprails) Location of the looprail files
 - [reviews](./reviews) example reviews (output of the looprail)
 - [runs](./runs) commited looprail run history (typically this should be in a temporary folder but I left it in the repo so that the breath of data can be shared)
+
+
+## Looprails Link
+
+- Github: https://github.com/SkyG-Org/loopRail/
+- Website: https://looprails.io
