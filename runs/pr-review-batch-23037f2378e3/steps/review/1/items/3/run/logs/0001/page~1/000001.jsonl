@@ -1,0 +1,2 @@
+{"v":1,"seq":166,"at":"2026-12-24T15:07:43.398243947Z","session":1,"source":"shell","kind":"call","step":"page","loop":1,"item":null,"block":"166","text":"node tools/write-review.mjs --pr '5347' --title 'chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs' --dir 'work/pr-5347' --head 'fca5718c895e60cfa92cd98a0ea0c8594a50bd53'","data":{"index":0}}
+{"v":1,"seq":168,"at":"2026-12-24T15:07:43.485825266Z","session":1,"source":"shell","kind":"result","step":"page","loop":1,"item":null,"block":"166","text":"exit 0","data":{"index":0,"exit":0}}

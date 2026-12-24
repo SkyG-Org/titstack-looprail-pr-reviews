@@ -1,0 +1,649 @@
+{
+  "loop": "pr-review-batch",
+  "file": ".agents/looprails/pr-review-batch.toml",
+  "project": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review",
+  "hash": "840eb8e8c476b79ba14a3ccfa36ace7b97fac617b75911afb6fe4bc54e95d9b2",
+  "inputs": {
+    "ask": true,
+    "judge_with": "agent",
+    "max_rounds": 6,
+    "prs": [
+      5351,
+      5349,
+      5348,
+      5347,
+      5346,
+      5343
+    ],
+    "repo": "ChrisTitusTech/winutil"
+  },
+  "started": "2026-12-24T15:05:01.799144453Z",
+  "finished": "2026-12-24T15:15:29.962353797Z",
+  "exit": 0,
+  "end": "passed",
+  "steps": [
+    {
+      "name": "fetch",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "prs": [
+          {
+            "ask": true,
+            "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+            "coderabbit": false,
+            "dir": "work/pr-5351",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5351,
+            "remote_writes": false,
+            "title": "fix(updates): keep unrelated policies in Windows Update reset"
+          },
+          {
+            "ask": true,
+            "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+            "coderabbit": false,
+            "dir": "work/pr-5349",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5349,
+            "remote_writes": false,
+            "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+          },
+          {
+            "ask": true,
+            "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+            "coderabbit": false,
+            "dir": "work/pr-5348",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5348,
+            "remote_writes": false,
+            "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+          },
+          {
+            "ask": true,
+            "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+            "coderabbit": false,
+            "dir": "work/pr-5347",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5347,
+            "remote_writes": false,
+            "title": "chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs"
+          },
+          {
+            "ask": true,
+            "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+            "coderabbit": false,
+            "dir": "work/pr-5346",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5346,
+            "remote_writes": false,
+            "title": "chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs"
+          },
+          {
+            "ask": true,
+            "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+            "coderabbit": false,
+            "dir": "work/pr-5343",
+            "judge_with": "agent",
+            "max_rounds": 6,
+            "pr": 5343,
+            "remote_writes": false,
+            "title": "chore(deps): bump release-drafter/release-drafter from 7 to 8"
+          }
+        ]
+      },
+      "started": "2026-12-24T15:05:01.807329694Z",
+      "finished": "2026-12-24T15:05:03.604370783Z",
+      "input": "Gets each pull request at the commit that was read, in a folder of its own that cannot push to GitHu...",
+      "output": "prs=[map[ask:true check:sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh' ...",
+      "files": {
+        "commands": [
+          "export JUDGE_WITH='agent' MAX_ROUNDS='6' ASK='true'\nsh tools/fetch-prs.sh 'ChrisTitusTech/winutil' '5351' '5349' '5348' '5347' '5346' '5343'\n"
+        ]
+      }
+    },
+    {
+      "name": "review",
+      "kind": "looprail",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "entries": [
+        {
+          "ask": true,
+          "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+          "coderabbit": false,
+          "dir": "work/pr-5351",
+          "history": [],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5351,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is d841bdbe61fd45c23285db6d795dac9d722772ef. Uncommitted fixes:\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "8 tests passed, 0 failed. Script Analyzer: 0 errors, 10 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 1,
+              "what": "verdicts"
+            }
+          ],
+          "title": "fix(updates): keep unrelated policies in Windows Update reset"
+        },
+        {
+          "ask": true,
+          "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+          "coderabbit": false,
+          "dir": "work/pr-5349",
+          "history": [
+            {
+              "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+              "reason": "Find-WinUtilOscdimg only searches PATH, Windows Kits, the elevated process's own $env:LOCALAPPDATA and ProgramFiles\\WinGet. When a standard user elevates with a different admin account, a portable install from that user's non-admin terminal goes into a profile (and user PATH) WinUtil never searches. The dialog lists that broken option first, while `--scope machine` from an elevated terminal works in every setup and could lead.",
+              "round": 1,
+              "severity": "should",
+              "source": "skeptic",
+              "title": "Dialog's 'non-administrator terminal' advice installs oscdimg where WinUtil never looks when the admin is a different account"
+            },
+            {
+              "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+              "reason": "win11creator.mdx:96 and :147 still give the bare `winget install -e --id Microsoft.OSCDIMG`. The change's own comment says WinGet refuses that from an administrator context, so the guide now contradicts the updated dialog and does not mention `--scope machine` or terminal elevation, which AGENTS.md section 10 requires for user-facing changes.",
+              "round": 1,
+              "severity": "should",
+              "source": "skeptic",
+              "title": "Win11 Creator guide still tells users to run the bare winget install the change says is blocked when elevated"
+            }
+          ],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5349,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is 3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450. Uncommitted fixes:\n docs/src/content/docs/guides/win11creator.mdx | 4 ++--\n functions/private/Invoke-WinUtilISO.ps1       | 2 +-\n 2 files changed, 3 insertions(+), 3 deletions(-)\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "137 tests passed, 0 failed. 8 more need Windows. Script Analyzer: 0 errors, 3 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [
+                {
+                  "body": "The new message tells the user to run `winget install -e --id Microsoft.OSCDIMG` from a non-administrator terminal. Portable packages installed that way go to that user's own %LOCALAPPDATA%\\Microsoft\\WinGet\\Packages and Links folders. WinUtil always runs elevated (scripts/start.ps1:180 relaunches it with RunAs). On machines where the daily account is a standard user, elevation means typing another account's admin credentials, so WinUtil's $env:LOCALAPPDATA is the administrator's profile, not the standard user's. Find-WinUtilOscdimg (functions/private/Invoke-WinUtilISO.ps1:789-810) only searches PATH, the Windows Kits folders, $env:LOCALAPPDATA (the admin's) and $env:ProgramFiles\\WinGet. Steps: log in as a standard user, launch WinUtil and elevate with an admin account, export an ISO with oscdimg missing so the automatic install fails, then follow the first manual option in a normal terminal. winget reports success, but every later export still ends at 'oscdimg Not Found'. The only manual path that works there is the second one (`--scope machine` from an elevated terminal), yet the dialog offers the broken one first.",
+                  "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+                  "reason": "Find-WinUtilOscdimg only searches PATH, Windows Kits, the elevated process's own $env:LOCALAPPDATA and ProgramFiles\\WinGet. When a standard user elevates with a different admin account, a portable install from that user's non-admin terminal goes into a profile (and user PATH) WinUtil never searches. The dialog lists that broken option first, while `--scope machine` from an elevated terminal works in every setup and could lead.",
+                  "severity": "should",
+                  "source": "skeptic",
+                  "title": "Dialog's 'non-administrator terminal' advice installs oscdimg where WinUtil never looks when the admin is a different account"
+                },
+                {
+                  "body": "The change's reasoning (comment at functions/private/Invoke-WinUtilISO.ps1:829-830 and the rewritten dialog at :693) is that WinGet refuses a user-scope portable install of Microsoft.OSCDIMG from an administrator context. So the bare `winget install -e --id Microsoft.OSCDIMG` only works from a non-elevated terminal, or with `--scope machine` from an elevated one. The user guide was not updated. docs/src/content/docs/guides/win11creator.mdx:96 still says 'If that fails, install it manually: `winget install -e --id Microsoft.OSCDIMG`', and the troubleshooting row at :147 says 'Run `winget install -e --id Microsoft.OSCDIMG` then retry'. Neither mentions terminal elevation or `--scope machine`. A user who already runs elevated tools, which WinUtil requires, and follows the docs hits the exact failure the change describes. The in-app dialog and the guide now contradict each other. AGENTS.md section 10 requires guides to be updated when user-facing behavior changes.",
+                  "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+                  "reason": "win11creator.mdx:96 and :147 still give the bare `winget install -e --id Microsoft.OSCDIMG`. The change's own comment says WinGet refuses that from an administrator context, so the guide now contradicts the updated dialog and does not mention `--scope machine` or terminal elevation, which AGENTS.md section 10 requires for user-facing changes.",
+                  "severity": "should",
+                  "source": "skeptic",
+                  "title": "Win11 Creator guide still tells users to run the bare winget install the change says is blocked when elevated"
+                }
+              ],
+              "round": 1,
+              "what": "verdicts"
+            },
+            {
+              "passed": true,
+              "said": "137 tests passed, 0 failed. 8 more need Windows. Script Analyzer: 0 errors, 3 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 2,
+              "what": "verdicts"
+            }
+          ],
+          "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+        },
+        {
+          "ask": true,
+          "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+          "coderabbit": false,
+          "dir": "work/pr-5348",
+          "history": [],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5348,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is ea811ab2f50a0a9c24d622afe59b839daca12879. Uncommitted fixes:\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 1,
+              "what": "verdicts"
+            }
+          ],
+          "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+        },
+        {
+          "ask": true,
+          "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+          "coderabbit": false,
+          "dir": "work/pr-5347",
+          "history": [],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5347,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is fca5718c895e60cfa92cd98a0ea0c8594a50bd53. Uncommitted fixes:\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 1,
+              "what": "verdicts"
+            }
+          ],
+          "title": "chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs"
+        },
+        {
+          "ask": true,
+          "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+          "coderabbit": false,
+          "dir": "work/pr-5346",
+          "history": [],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5346,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is 5b8c9cd7540399b3687f1e2ccdefa0ab1cd4f1de. Uncommitted fixes:\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 1,
+              "what": "verdicts"
+            }
+          ],
+          "title": "chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs"
+        },
+        {
+          "ask": true,
+          "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+          "coderabbit": false,
+          "dir": "work/pr-5343",
+          "history": [
+            {
+              "file": ".github/workflows/pre-release.yaml:107",
+              "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+              "round": 1,
+              "severity": "blocker",
+              "source": "skeptic",
+              "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+            }
+          ],
+          "judge_with": "agent",
+          "max_rounds": 6,
+          "pr": 5343,
+          "remote_writes": false,
+          "report": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is f9dce19c0999bd90d533c0c7e6263715d9f78256. Uncommitted fixes:\n .github/release-drafter.yml | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+          "rounds": [
+            {
+              "passed": true,
+              "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [
+                {
+                  "body": "The change bumps release-drafter to @v8 but leaves .github/release-drafter.yml unchanged. Line 20 of that file sets change-template to '- $TITLE @$AUTHOR (#$NUMBER)'. The v8 README says: 'Version 8 removes the old unprefixed change variables, including $TITLE, $NUMBER...'. In the v8.0.0 source, validateParsedConfig (packages/core/src/config/merge-input-and-config.ts) searches change-template, pr-template and commit-template for /\\$(?:CATEGORY|TITLE|NUMBERS|NUMBER|AUTHORS|AUTHOR|AUTHOR_URL|BODY|URL|BASE_REF_NAME|HEAD_REF_NAME)\\b/. When it finds a match it throws Error(\"'change-template' uses variables removed from change-entry templates: $TITLE, $AUTHOR, $NUMBER. Use the namespaced $CHANGE_* variables...\"). It does not map the old names to new ones. Steps: start 'Pre-Release WinUtil' by hand. The build-runspace job compiles, opens the docs-update PR and pushes the yy.MM.dd tag (pre-release.yaml:67-85). The release job then reaches 'Generate Release Notes' (pre-release.yaml:107), and release-drafter fails config validation. No release is created, no winutil.ps1 asset is uploaded, and the tag is left with no release. The workflow only runs on workflow_dispatch, so no PR check exercises this path before a real release. The bump only works if release-drafter.yml moves to the v8 variable names in the same change (the v8 docs list $CHANGE_TITLE, $CHANGE_AUTHOR and $CHANGE_REFERENCE). The call chain above validateParsedConfig was not read, so 'the step fails' assumes nothing catches the error.",
+                  "file": ".github/workflows/pre-release.yaml:107",
+                  "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+                  "severity": "blocker",
+                  "source": "skeptic",
+                  "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+                }
+              ],
+              "round": 1,
+              "what": "verdicts"
+            },
+            {
+              "passed": true,
+              "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+              "what": "checks"
+            },
+            {
+              "items": [],
+              "round": 2,
+              "what": "verdicts"
+            }
+          ],
+          "title": "chore(deps): bump release-drafter/release-drafter from 7 to 8"
+        }
+      ],
+      "items": [
+        {
+          "index": 0,
+          "status": "passed",
+          "outputs": {
+            "history": [],
+            "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is d841bdbe61fd45c23285db6d795dac9d722772ef. Uncommitted fixes:\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "8 tests passed, 0 failed. Script Analyzer: 0 errors, 10 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 1,
+                "what": "verdicts"
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "status": "passed",
+          "outputs": {
+            "history": [
+              {
+                "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+                "reason": "Find-WinUtilOscdimg only searches PATH, Windows Kits, the elevated process's own $env:LOCALAPPDATA and ProgramFiles\\WinGet. When a standard user elevates with a different admin account, a portable install from that user's non-admin terminal goes into a profile (and user PATH) WinUtil never searches. The dialog lists that broken option first, while `--scope machine` from an elevated terminal works in every setup and could lead.",
+                "round": 1,
+                "severity": "should",
+                "source": "skeptic",
+                "title": "Dialog's 'non-administrator terminal' advice installs oscdimg where WinUtil never looks when the admin is a different account"
+              },
+              {
+                "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+                "reason": "win11creator.mdx:96 and :147 still give the bare `winget install -e --id Microsoft.OSCDIMG`. The change's own comment says WinGet refuses that from an administrator context, so the guide now contradicts the updated dialog and does not mention `--scope machine` or terminal elevation, which AGENTS.md section 10 requires for user-facing changes.",
+                "round": 1,
+                "severity": "should",
+                "source": "skeptic",
+                "title": "Win11 Creator guide still tells users to run the bare winget install the change says is blocked when elevated"
+              }
+            ],
+            "report": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is 3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450. Uncommitted fixes:\n docs/src/content/docs/guides/win11creator.mdx | 4 ++--\n functions/private/Invoke-WinUtilISO.ps1       | 2 +-\n 2 files changed, 3 insertions(+), 3 deletions(-)\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "137 tests passed, 0 failed. 8 more need Windows. Script Analyzer: 0 errors, 3 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [
+                  {
+                    "body": "The new message tells the user to run `winget install -e --id Microsoft.OSCDIMG` from a non-administrator terminal. Portable packages installed that way go to that user's own %LOCALAPPDATA%\\Microsoft\\WinGet\\Packages and Links folders. WinUtil always runs elevated (scripts/start.ps1:180 relaunches it with RunAs). On machines where the daily account is a standard user, elevation means typing another account's admin credentials, so WinUtil's $env:LOCALAPPDATA is the administrator's profile, not the standard user's. Find-WinUtilOscdimg (functions/private/Invoke-WinUtilISO.ps1:789-810) only searches PATH, the Windows Kits folders, $env:LOCALAPPDATA (the admin's) and $env:ProgramFiles\\WinGet. Steps: log in as a standard user, launch WinUtil and elevate with an admin account, export an ISO with oscdimg missing so the automatic install fails, then follow the first manual option in a normal terminal. winget reports success, but every later export still ends at 'oscdimg Not Found'. The only manual path that works there is the second one (`--scope machine` from an elevated terminal), yet the dialog offers the broken one first.",
+                    "file": "functions/private/Invoke-WinUtilISO.ps1:693",
+                    "reason": "Find-WinUtilOscdimg only searches PATH, Windows Kits, the elevated process's own $env:LOCALAPPDATA and ProgramFiles\\WinGet. When a standard user elevates with a different admin account, a portable install from that user's non-admin terminal goes into a profile (and user PATH) WinUtil never searches. The dialog lists that broken option first, while `--scope machine` from an elevated terminal works in every setup and could lead.",
+                    "severity": "should",
+                    "source": "skeptic",
+                    "title": "Dialog's 'non-administrator terminal' advice installs oscdimg where WinUtil never looks when the admin is a different account"
+                  },
+                  {
+                    "body": "The change's reasoning (comment at functions/private/Invoke-WinUtilISO.ps1:829-830 and the rewritten dialog at :693) is that WinGet refuses a user-scope portable install of Microsoft.OSCDIMG from an administrator context. So the bare `winget install -e --id Microsoft.OSCDIMG` only works from a non-elevated terminal, or with `--scope machine` from an elevated one. The user guide was not updated. docs/src/content/docs/guides/win11creator.mdx:96 still says 'If that fails, install it manually: `winget install -e --id Microsoft.OSCDIMG`', and the troubleshooting row at :147 says 'Run `winget install -e --id Microsoft.OSCDIMG` then retry'. Neither mentions terminal elevation or `--scope machine`. A user who already runs elevated tools, which WinUtil requires, and follows the docs hits the exact failure the change describes. The in-app dialog and the guide now contradict each other. AGENTS.md section 10 requires guides to be updated when user-facing behavior changes.",
+                    "file": "docs/src/content/docs/guides/win11creator.mdx:96",
+                    "reason": "win11creator.mdx:96 and :147 still give the bare `winget install -e --id Microsoft.OSCDIMG`. The change's own comment says WinGet refuses that from an administrator context, so the guide now contradicts the updated dialog and does not mention `--scope machine` or terminal elevation, which AGENTS.md section 10 requires for user-facing changes.",
+                    "severity": "should",
+                    "source": "skeptic",
+                    "title": "Win11 Creator guide still tells users to run the bare winget install the change says is blocked when elevated"
+                  }
+                ],
+                "round": 1,
+                "what": "verdicts"
+              },
+              {
+                "passed": true,
+                "said": "137 tests passed, 0 failed. 8 more need Windows. Script Analyzer: 0 errors, 3 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 2,
+                "what": "verdicts"
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "outputs": {
+            "history": [],
+            "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is ea811ab2f50a0a9c24d622afe59b839daca12879. Uncommitted fixes:\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 1,
+                "what": "verdicts"
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "outputs": {
+            "history": [],
+            "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is fca5718c895e60cfa92cd98a0ea0c8594a50bd53. Uncommitted fixes:\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 1,
+                "what": "verdicts"
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "outputs": {
+            "history": [],
+            "report": "Clean locally. Rounds run: 1. Nothing was committed or pushed.\nHEAD is 5b8c9cd7540399b3687f1e2ccdefa0ab1cd4f1de. Uncommitted fixes:\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 1,
+                "what": "verdicts"
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "status": "passed",
+          "outputs": {
+            "history": [
+              {
+                "file": ".github/workflows/pre-release.yaml:107",
+                "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+                "round": 1,
+                "severity": "blocker",
+                "source": "skeptic",
+                "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+              }
+            ],
+            "report": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is f9dce19c0999bd90d533c0c7e6263715d9f78256. Uncommitted fixes:\n .github/release-drafter.yml | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+            "rounds": [
+              {
+                "passed": true,
+                "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [
+                  {
+                    "body": "The change bumps release-drafter to @v8 but leaves .github/release-drafter.yml unchanged. Line 20 of that file sets change-template to '- $TITLE @$AUTHOR (#$NUMBER)'. The v8 README says: 'Version 8 removes the old unprefixed change variables, including $TITLE, $NUMBER...'. In the v8.0.0 source, validateParsedConfig (packages/core/src/config/merge-input-and-config.ts) searches change-template, pr-template and commit-template for /\\$(?:CATEGORY|TITLE|NUMBERS|NUMBER|AUTHORS|AUTHOR|AUTHOR_URL|BODY|URL|BASE_REF_NAME|HEAD_REF_NAME)\\b/. When it finds a match it throws Error(\"'change-template' uses variables removed from change-entry templates: $TITLE, $AUTHOR, $NUMBER. Use the namespaced $CHANGE_* variables...\"). It does not map the old names to new ones. Steps: start 'Pre-Release WinUtil' by hand. The build-runspace job compiles, opens the docs-update PR and pushes the yy.MM.dd tag (pre-release.yaml:67-85). The release job then reaches 'Generate Release Notes' (pre-release.yaml:107), and release-drafter fails config validation. No release is created, no winutil.ps1 asset is uploaded, and the tag is left with no release. The workflow only runs on workflow_dispatch, so no PR check exercises this path before a real release. The bump only works if release-drafter.yml moves to the v8 variable names in the same change (the v8 docs list $CHANGE_TITLE, $CHANGE_AUTHOR and $CHANGE_REFERENCE). The call chain above validateParsedConfig was not read, so 'the step fails' assumes nothing catches the error.",
+                    "file": ".github/workflows/pre-release.yaml:107",
+                    "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+                    "severity": "blocker",
+                    "source": "skeptic",
+                    "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+                  }
+                ],
+                "round": 1,
+                "what": "verdicts"
+              },
+              {
+                "passed": true,
+                "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+                "what": "checks"
+              },
+              {
+                "items": [],
+                "round": 2,
+                "what": "verdicts"
+              }
+            ]
+          }
+        }
+      ],
+      "started": "2026-12-24T15:05:03.625064195Z",
+      "finished": "2026-12-24T15:15:29.826137766Z",
+      "input": "runs .agents/looprails/pr-review.toml [needs fetch]",
+      "output": "6 items"
+    },
+    {
+      "name": "overview",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "result": "6 of 6 pull requests came back clean"
+      },
+      "started": "2026-12-24T15:15:29.840322994Z",
+      "finished": "2026-12-24T15:15:29.941278418Z",
+      "input": "Writes reviews/README.md: every pull request, its rounds, what was found and fixed, with a link to i...",
+      "output": "result=6 of 6 pull requests came back clean",
+      "files": {
+        "commands": [
+          "node tools/write-overview.mjs '5351' '5349' '5348' '5347' '5346' '5343'"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "added": 4,
+    "removed": 4,
+    "files_edited": 3,
+    "files_read": 2
+  },
+  "limits": {
+    "agent.agent-harness": {
+      "max": 4,
+      "in_use": 0
+    },
+    "shell": {
+      "max": 2,
+      "in_use": 0
+    }
+  },
+  "each": {
+    "review": [
+      {
+        "ask": true,
+        "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+        "coderabbit": false,
+        "dir": "work/pr-5351",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5351,
+        "remote_writes": false,
+        "title": "fix(updates): keep unrelated policies in Windows Update reset"
+      },
+      {
+        "ask": true,
+        "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+        "coderabbit": false,
+        "dir": "work/pr-5349",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5349,
+        "remote_writes": false,
+        "title": "fix(win11creator): pass --scope machine when installing oscdimg"
+      },
+      {
+        "ask": true,
+        "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+        "coderabbit": false,
+        "dir": "work/pr-5348",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5348,
+        "remote_writes": false,
+        "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs"
+      },
+      {
+        "ask": true,
+        "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+        "coderabbit": false,
+        "dir": "work/pr-5347",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5347,
+        "remote_writes": false,
+        "title": "chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs"
+      },
+      {
+        "ask": true,
+        "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+        "coderabbit": false,
+        "dir": "work/pr-5346",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5346,
+        "remote_writes": false,
+        "title": "chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs"
+      },
+      {
+        "ask": true,
+        "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+        "coderabbit": false,
+        "dir": "work/pr-5343",
+        "judge_with": "agent",
+        "max_rounds": 6,
+        "pr": 5343,
+        "remote_writes": false,
+        "title": "chore(deps): bump release-drafter/release-drafter from 7 to 8"
+      }
+    ]
+  },
+  "outputs": {
+    "result": "6 of 6 pull requests came back clean"
+  }
+}

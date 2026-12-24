@@ -1,0 +1,8 @@
+$ START='6'; BASE='aae45786e58737aa1eb8d6694d20100178a07895'
+BACK=$(jq -r '.findings[] | select(.repeats >= 2) | "- \(.title) (\(.repeats) rounds in a row)"' "$LOOPRAIL_STATE")
+[ -z "$BACK" ] || { printf 'The loop is going in circles on:\n%s\n' "$BACK" >&2; exit 1; }
+NOW=$(git diff --numstat "$BASE" | awk '{ n += $1 + $2 } END { print n + 0 }')
+echo "The change was $START lines and is $NOW now."
+[ "$NOW" -le $((START * 2 + 200)) ] || { echo "The fixes grew the change from $START to $NOW lines. Is that still the same pull request?" >&2; exit 1; }
+
+The change was 6 lines and is 6 now.

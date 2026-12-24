@@ -1,0 +1,1 @@
+{"pr":5349,"title":"fix(win11creator): pass --scope machine when installing oscdimg","rounds":2,"found":2,"fixed":2,"aside":0,"clean":true,"stat":"2 files changed, 3 insertions(+), 3 deletions(-)","decision":"save them as a patch"}

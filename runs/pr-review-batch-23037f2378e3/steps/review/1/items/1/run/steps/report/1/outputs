@@ -1,0 +1,4 @@
+{
+  "text": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is 3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450. Uncommitted fixes:\n docs/src/content/docs/guides/win11creator.mdx | 4 ++--\n functions/private/Invoke-WinUtilISO.ps1       | 2 +-\n 2 files changed, 3 insertions(+), 3 deletions(-)\n",
+  "clean": false
+}

@@ -1,0 +1,9 @@
+$ export JUDGE_WITH='agent' MAX_ROUNDS='6' ASK='true'
+sh tools/fetch-prs.sh 'ChrisTitusTech/winutil' '5351' '5349' '5348' '5347' '5346' '5343'
+
+Pull request 5351: fix(updates): keep unrelated policies in Windows Update reset, at d841bdbe6
+Pull request 5349: fix(win11creator): pass --scope machine when installing oscdimg, at 3cdcd984f
+Pull request 5348: chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs, at ea811ab2f
+Pull request 5347: chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs, at fca5718c8
+Pull request 5346: chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs, at 5b8c9cd75
+Pull request 5343: chore(deps): bump release-drafter/release-drafter from 7 to 8, at f9dce19c0

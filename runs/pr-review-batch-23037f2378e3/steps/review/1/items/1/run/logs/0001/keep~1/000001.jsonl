@@ -1,0 +1,1 @@
+{"v":1,"seq":420,"at":"2026-12-24T15:15:28.040530402Z","session":1,"source":"looprail","kind":"state","step":"keep","loop":1,"item":null,"block":"","text":"set decision \"save them as a patch\"","data":{"op":"set","name":"decision","value":"save them as a patch"}}

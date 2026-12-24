@@ -1,0 +1,2 @@
+$ node tools/write-review.mjs --pr '5349' --title 'fix(win11creator): pass --scope machine when installing oscdimg' --dir 'work/pr-5349' --head '3cdcd984f3c8a8dc7e5099e2ceb218cae9df8450'
+Wrote reviews/pr-5349.md: 2 rounds, 2 findings, clean.

@@ -1,0 +1,5 @@
+$ jq -r '.findings[] | "[\(.severity)] \(.title)"' "$LOOPRAIL_STATE"
+jq -e '.findings | length == 0' "$LOOPRAIL_STATE" > /dev/null
+
+[should] Dialog's 'non-administrator terminal' advice installs oscdimg where WinUtil never looks when the admin is a different account
+[should] Win11 Creator guide still tells users to run the bare winget install the change says is blocked when elevated

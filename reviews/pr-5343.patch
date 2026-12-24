@@ -1,0 +1,13 @@
+diff --git a/.github/release-drafter.yml b/.github/release-drafter.yml
+index 22d7428..2ad551c 100644
+--- a/.github/release-drafter.yml
++++ b/.github/release-drafter.yml
+@@ -16,7 +16,7 @@ categories:
+       - 'ui-ux'
+   - title: 'Slop cleaning'
+     label: 'chore'
+-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
++change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
+ template: |
+   ## Changes
+ 

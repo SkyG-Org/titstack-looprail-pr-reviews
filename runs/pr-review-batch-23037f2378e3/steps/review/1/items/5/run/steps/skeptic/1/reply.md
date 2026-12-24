@@ -1,0 +1,19 @@
+The change doesn't hold up. Moving the pre-release workflow to release-drafter `@v8` will make the "Generate Release Notes" step fail, because the repository's release-drafter config uses template variables that v8 rejects.
+
+**The failure:**
+- `.github/release-drafter.yml:20` sets `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. The diff doesn't touch this file.
+- The v8 README says: "Version 8 removes the old unprefixed change variables, including `$TITLE`, `$NUMBER`…".
+- In the v8.0.0 source, `validateParsedConfig` in `packages/core/src/config/merge-input-and-config.ts` searches `change-template` for removed names, including `TITLE`, `AUTHOR` and `NUMBER`. When it finds any, it throws an error ("uses variables removed from change-entry templates…") instead of mapping them to the new names.
+- So any manual run of `pre-release.yaml` fails at line 107. `build-runspace` runs before that step. It has already pushed the date tag (lines 67–85) and opened the docs pull request (lines 34–51). The run therefore leaves a tag with no release, and no `winutil.ps1` asset is published.
+
+**Why nothing catches it first:**
+- `pre-release.yaml` only runs when started by hand, and the diff touches no other workflow, so no check exercises this path before a real release run.
+- A Dependabot bump can't fix the config file. The config needs the v8 names in the same change, probably `$CHANGE_TITLE`, `$CHANGE_AUTHOR` and `$CHANGE_REFERENCE`. Those names are my inference from the v8 docs, not a stated mapping.
+
+**Limits of the proof:**
+- I read the v8.0.0 README and source on GitHub through a fetch agent and did not run the action. The agent didn't read the code that calls `validateParsedConfig`. "The step fails" therefore assumes nothing further up catches the error.
+- The diff changes only `.github/workflows/pre-release.yaml`, and the worktree was clean. I changed no files and did not read or write the run state.
+
+```json
+{"findings":[{"source":"skeptic","title":"release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag","body":"The change bumps release-drafter to @v8 but leaves .github/release-drafter.yml unchanged. Line 20 of that file sets change-template to '- $TITLE @$AUTHOR (#$NUMBER)'. The v8 README says: 'Version 8 removes the old unprefixed change variables, including $TITLE, $NUMBER...'. In the v8.0.0 source, validateParsedConfig (packages/core/src/config/merge-input-and-config.ts) searches change-template, pr-template and commit-template for /\\$(?:CATEGORY|TITLE|NUMBERS|NUMBER|AUTHORS|AUTHOR|AUTHOR_URL|BODY|URL|BASE_REF_NAME|HEAD_REF_NAME)\\b/. When it finds a match it throws Error(\"'change-template' uses variables removed from change-entry templates: $TITLE, $AUTHOR, $NUMBER. Use the namespaced $CHANGE_* variables...\"). It does not map the old names to new ones. Steps: start 'Pre-Release WinUtil' by hand. The build-runspace job compiles, opens the docs-update PR and pushes the yy.MM.dd tag (pre-release.yaml:67-85). The release job then reaches 'Generate Release Notes' (pre-release.yaml:107), and release-drafter fails config validation. No release is created, no winutil.ps1 asset is uploaded, and the tag is left with no release. The workflow only runs on workflow_dispatch, so no PR check exercises this path before a real release. The bump only works if release-drafter.yml moves to the v8 variable names in the same change (the v8 docs list $CHANGE_TITLE, $CHANGE_AUTHOR and $CHANGE_REFERENCE). The call chain above validateParsedConfig was not read, so 'the step fails' assumes nothing catches the error.","file":".github/workflows/pre-release.yaml:107"}]}
+```

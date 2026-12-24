@@ -1,0 +1,250 @@
+#:schema https://looprails.io/looprail-1.schema.json
+#
+# Reviews several pull requests at once. It lists the open ones with gh, you
+# tick the ones to review, and each gets its own copy of the code, its own loop,
+# and its own Markdown page in reviews/.
+#
+#   looprail run --web pr-review-batch
+#
+# The loop is based on Chris Titus Tech's "review loop": see pr-review.toml.
+# Nothing here writes to GitHub: the copies cannot reach it.
+[metadata]
+name = "pr-review-batch"
+description = "Reviews several pull requests at the same time, each in rounds until it comes back clean, and saves every review as a Markdown page."
+spec_version = "1.2.8"
+
+[inputs.static]
+prs = {
+  description = "The pull requests to have ticked already when you are asked which to review; you can still change the ticks.",
+  schema = { type = "array", uniqueItems = true, items = { type = "integer", minimum = 1 } },
+  default = []
+}
+limit = {
+  description = "How many open pull requests to list, the newest first.",
+  schema = { type = "integer", minimum = 1, maximum = 1000 },
+  default = 50
+}
+repo = {
+  description = "The GitHub repository they are open on, as owner/name.",
+  schema = { type = "string", pattern = "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$" },
+  default = "ChrisTitusTech/winutil"
+}
+judge_with = {
+  description = "Who grades the findings: agent, or decision-model, which needs a key.",
+  schema = { type = "string", enum = ["agent", "decision-model"] },
+  default = "agent"
+}
+max_rounds = {
+  description = "How many rounds each pull request gets before the loop asks you.",
+  schema = { type = "integer", minimum = 1 },
+  default = 6
+}
+ask = {
+  description = "Asks you at the end what to do with each pull request's fixes; false asks nothing.",
+  schema = { type = "boolean" },
+  default = true
+}
+
+# ===============
+# How much runs at once, over all the pull requests
+# ===============
+#
+# Agent steps count against the harness of their agent's first row, or of the
+# row --set @<agent> llm=<index> pins: Claude Code, or Antigravity.
+[limits.agent.claude-agent-acp]
+max_parallel = 4
+
+[limits.agent.agy]
+max_parallel = 4
+
+[limits.shell]
+max_parallel = 2
+
+# ===============
+# State
+# ===============
+#
+[state.picked]
+description = "The pull requests you ticked, each as gh listed it."
+schema = {
+  type = "array",
+  items = {
+    type = "object",
+    required = ["pr", "title", "head", "base", "author"],
+    properties = {
+      pr = { type = "integer" },
+      title = { type = "string" },
+      head = { type = "string" },
+      base = { type = "string" },
+      author = { type = "string" }
+    }
+  }
+}
+
+# ===============
+# 1. Which pull requests
+# ===============
+#
+[[step.list]]
+kind = "shell"
+description = "Lists the repository's open pull requests with gh, one option each to tick."
+run = [
+  '''
+REPO={{ inputs.repo }}; LIMIT={{ inputs.limit }}
+set -- {{ inputs.prs }}
+set -eu
+die() { echo "$1" >&2; exit 1; }
+for t in git jq gh; do command -v $t > /dev/null || die "$t is not installed. Enter the dev shell first: nix develop"; done
+gh auth status > /dev/null 2>&1 || die "gh is not signed in. Run: gh auth login"
+PRE=$(printf '%s\n' "$@" | jq -sc .)
+gh pr list -R "$REPO" --state open --limit "$LIMIT" --json number,title,author,headRefOid,baseRefName,isDraft,additions,deletions > "$LOOPRAIL_OUTPUTS.list"
+jq --argjson pre "$PRE" '{ prs: [.[] | {
+    id: (.number | tostring), label: "#\(.number) \(.title)",
+    description: "by \(.author.login), +\(.additions) -\(.deletions), into \(.baseRefName)",
+    group: (if .isDraft then "Drafts" else "Ready for review" end), selected: (.number as $n | $pre | index($n) != null),
+    pr: .number, title, head: .headRefOid, base: .baseRefName, author: .author.login }] }' "$LOOPRAIL_OUTPUTS.list" > "$LOOPRAIL_OUTPUTS"
+jq -r '.prs[] | "\(if .selected then "[x]" else "[ ]" end) \(.label)  (\(.description))"' "$LOOPRAIL_OUTPUTS"
+jq -r --argjson pre "$PRE" '[.[].number] as $open | $pre[] | select(. as $n | $open | index($n) | not) | "Pull request \(.) is not among the open ones listed, so it is not ticked."' "$LOOPRAIL_OUTPUTS.list" >&2
+rm -f "$LOOPRAIL_OUTPUTS.list"
+''',
+]
+outputs = {
+  prs = {
+    description = "One option for each open pull request, ticked when the input prs names it.",
+    schema = {
+      type = "array",
+      items = {
+        type = "object",
+        required = ["id", "label", "description", "group", "selected", "pr", "title", "head", "base", "author"],
+        properties = {
+          id = { type = "string" },
+          label = { type = "string" },
+          description = { type = "string" },
+          group = { type = "string" },
+          selected = { type = "boolean" },
+          pr = { type = "integer" },
+          title = { type = "string" },
+          head = { type = "string" },
+          base = { type = "string" },
+          author = { type = "string" }
+        }
+      }
+    }
+  }
+}
+
+[[step.pick]]
+kind = "human"
+description = "You tick the pull requests to review."
+needs = ["list"]
+ask = "Which open pull requests of {{ inputs.repo }} should be reviewed? Each one gets its own copy of the code and its own review loop, all at the same time."
+input = { kind = "multi_choice", options = "{{ steps.list.outputs.prs }}" }
+state_update = { set = { picked = "{{ outputs.answer }}" } }
+
+# ===============
+# 2. A copy of each one
+# ===============
+#
+# git fetches the commits with no sign-in, into a copy on this disk
+# (work/source.git). The checkouts have that copy as their remote, so nothing in
+# them can push to GitHub.
+[[step.fetch]]
+kind = "shell"
+description = "Gets each pull request you ticked at its head, in a folder of its own that cannot push to GitHub, and lists them with this run's settings."
+needs = ["pick"]
+run = [
+  '''
+REPO={{ inputs.repo }}; JUDGE={{ inputs.judge_with }}; MAX={{ inputs.max_rounds }}; ASK={{ inputs.ask }}
+set -eu
+die() { echo "$1" >&2; exit 1; }
+OUT=$LOOPRAIL_OUTPUTS; SRC="$PWD/work/source.git"
+jq -c '.picked[]' "$LOOPRAIL_STATE" > "$OUT.picked"
+if [ ! -s "$OUT.picked" ]; then echo "No pull request was ticked."; echo '{"prs":[],"numbers":[]}' > "$OUT"; exit 0; fi
+while read -r J; do
+  D="work/pr-$(printf '%s\n' "$J" | jq -r .pr)"
+  [ ! -e "$D" ] || die "$D is still there from an earlier run. Move work/, reviews/ and runs/ aside first."
+done < "$OUT.picked"
+mkdir -p work reviews
+[ -d "$SRC" ] || git init -q --bare "$SRC"
+LIST=$(jq -r '"+refs/pull/\(.pr)/head:refs/pull/\(.pr)", "+refs/heads/\(.base):refs/heads/\(.base)"' "$OUT.picked" | sort -u)
+# Each pull request's head, and the current tip of each branch they go into.
+# shellcheck disable=SC2086
+GIT_TERMINAL_PROMPT=0 git -C "$SRC" -c credential.helper= fetch -q --no-tags "https://github.com/$REPO" $LIST
+: > "$OUT.items"
+while read -r J; do
+  PR=$(printf '%s\n' "$J" | jq -r .pr); TITLE=$(printf '%s\n' "$J" | jq -r .title)
+  WHO=$(printf '%s\n' "$J" | jq -r .author); BASE=$(printf '%s\n' "$J" | jq -r .base); SEEN=$(printf '%s\n' "$J" | jq -r .head)
+  SHA=$(git -C "$SRC" rev-parse "refs/pull/$PR")
+  [ "$SHA" = "$SEEN" ] || echo "Pull request $PR moved on since it was listed, from $(echo "$SEEN" | cut -c1-9): reviewing its new head."
+  D="work/pr-$PR"
+  git -C "$SRC" update-ref "refs/heads/pr-$PR" "$SHA"
+  # The clone's origin/HEAD names the branch the pull request goes into.
+  git -C "$SRC" symbolic-ref HEAD "refs/heads/$BASE"
+  git clone -q --no-tags --branch "pr-$PR" "$SRC" "$D"
+  # Fixes stay uncommitted, but a merge would need a name.
+  git -C "$D" config user.name "review loop"; git -C "$D" config user.email "review-loop@localhost"
+  echo "Pull request $PR by $WHO: $TITLE, at $(echo "$SHA" | cut -c1-9), into $BASE"
+  jq -nc --argjson pr "$PR" --arg title "$TITLE" --arg dir "$D" --arg with "$JUDGE" --argjson max "$MAX" --argjson ask "$ASK" \
+    '{ pr: $pr, title: $title, dir: $dir, judge_with: $with, max_rounds: $max, ask: $ask, coderabbit: false, remote_writes: false }' >> "$OUT.items"
+done < "$OUT.picked"
+jq -s '{ prs: ., numbers: map(.pr) }' "$OUT.items" > "$OUT"
+rm -f "$OUT.items" "$OUT.picked"
+''',
+]
+outputs = {
+  prs = {
+    description = "Each pull request with everything its review needs.",
+    schema = {
+      type = "array",
+      items = {
+        type = "object",
+        required = ["pr", "title", "dir", "judge_with", "max_rounds", "ask", "coderabbit", "remote_writes"],
+        properties = {
+          pr = { type = "integer" },
+          title = { type = "string" },
+          dir = { type = "string" },
+          judge_with = { type = "string" },
+          max_rounds = { type = "integer" },
+          ask = { type = "boolean" },
+          coderabbit = { type = "boolean" },
+          remote_writes = { type = "boolean" }
+        }
+      }
+    }
+  },
+  numbers = {
+    description = "Their numbers, for the overview.",
+    schema = { type = "array", items = { type = "integer" } }
+  }
+}
+
+# ===============
+# 3. The review loop, once for each pull request, side by side
+# ===============
+#
+[[step.review]]
+kind = "looprail"
+description = "Runs the whole review loop on every pull request at the same time."
+needs = ["fetch"]
+for_each = "{{ steps.fetch.outputs.prs }}"
+looprail = ".agents/looprails/pr-review.toml"
+
+# ===============
+# 4. One page for each review, and one for all of them
+# ===============
+#
+[[step.overview]]
+kind = "shell"
+description = "Writes reviews/README.md: every pull request, its rounds, what was found and fixed, with a link to its page."
+needs = ["review"]
+run = ["node .agents/looprails/scripts/write-overview.mjs {{ steps.fetch.outputs.numbers }}"]
+outputs = {
+  result = {
+    description = "How many pull requests came back clean.",
+    schema = { type = "string", minLength = 1 }
+  }
+}
+
+[outputs.result]
+description = "How many pull requests came back clean."
+from = "{{ steps.overview.outputs.result }}"

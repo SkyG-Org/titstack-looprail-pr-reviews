@@ -1,0 +1,2 @@
+{"v":1,"seq":338,"at":"2026-12-24T15:15:29.850842749Z","session":1,"source":"shell","kind":"call","step":"overview","loop":1,"item":null,"block":"338","text":"node tools/write-overview.mjs '5351' '5349' '5348' '5347' '5346' '5343'","data":{"index":0}}
+{"v":1,"seq":341,"at":"2026-12-24T15:15:29.933814848Z","session":1,"source":"shell","kind":"result","step":"overview","loop":1,"item":null,"block":"338","text":"exit 0","data":{"index":0,"exit":0}}

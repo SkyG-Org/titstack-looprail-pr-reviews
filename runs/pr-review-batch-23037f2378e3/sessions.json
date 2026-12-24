@@ -1,0 +1,18 @@
+{
+  "item/fixer/review[1]": {
+    "agent": "fixer",
+    "id": "537bde22-9a57-4948-bcf2-def1526583c9",
+    "row": 0,
+    "provider": "agent",
+    "model": "opus",
+    "cwd": "work/pr-5349"
+  },
+  "item/fixer/review[5]": {
+    "agent": "fixer",
+    "id": "1e2c660a-2f8b-4adf-88bc-9cf40b9b7550",
+    "row": 0,
+    "provider": "agent",
+    "model": "opus",
+    "cwd": "work/pr-5343"
+  }
+}

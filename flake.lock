@@ -1,0 +1,48 @@
+{
+  "nodes": {
+    "looprail": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798138462,
+        "narHash": "sha256-sUssJZOKfY0OdzsoblzBMGyNeMGlIIwUh9RKSKcxGag=",
+        "ref": "refs/heads/main",
+        "rev": "e7971d31f3d36b219c866b302c4d946a82399f2b",
+        "revCount": 2863,
+        "type": "git",
+        "url": "ssh://git@github.com/SkyG-Org/Looprails.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/SkyG-Org/Looprails.git"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "looprail": "looprail",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

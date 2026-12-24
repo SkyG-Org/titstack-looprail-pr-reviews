@@ -1,0 +1,40 @@
+$ PR='5351'; REMOTE='origin'; WRITES='false'
+set -eu
+die() { echo "$1" >&2; exit 1; }
+command -v jq >/dev/null || die "jq is not installed."
+if [ "$WRITES" = true ]; then
+  command -v gh >/dev/null || die "gh is not installed."
+fi
+# looprail keeps its run folders in .tmp/: keep them out of the change.
+EX=$(git rev-parse --git-path info/exclude); mkdir -p "$(dirname "$EX")"
+grep -qxF '/.tmp/' "$EX" 2>/dev/null || echo '/.tmp/' >> "$EX"
+[ -z "$(git status --porcelain)" ] || { git status --short >&2; die "Commit or stash these first, so the loop cannot mix them into the change."; }
+
+HEADREF=$(git symbolic-ref -q --short "refs/remotes/$REMOTE/HEAD" || true); DEFAULT=${HEADREF#"$REMOTE"/}
+if [ "$PR" != 0 ] && [ "$WRITES" = false ]; then
+  TARGET=$DEFAULT
+elif [ "$PR" != 0 ]; then
+  gh pr checkout "$PR"
+  V=$(gh pr view "$PR" --json state,baseRefName)
+  [ "$(printf '%s\n' "$V" | jq -r .state)" = OPEN ] || die "Pull request $PR is not open."
+  TARGET=$(printf '%s\n' "$V" | jq -r .baseRefName)
+else
+  [ -n "$DEFAULT" ] || DEFAULT=$(git remote show "$REMOTE" | sed -n 's/.*HEAD branch: //p')
+  TARGET=$DEFAULT
+  B=$(git branch --show-current)
+  if [ -z "$B" ] || [ "$B" = "$DEFAULT" ]; then
+    git switch -c "review-loop-$(git rev-parse --short HEAD)"
+  elif [ "$WRITES" = true ] && V=$(gh pr view "$B" --json number,state,baseRefName 2>/dev/null) && [ "$(printf '%s\n' "$V" | jq -r .state)" = OPEN ]; then
+    PR=$(printf '%s\n' "$V" | jq -r .number); TARGET=$(printf '%s\n' "$V" | jq -r .baseRefName)
+  fi
+fi
+[ -n "$TARGET" ] || die "Cannot tell which branch this goes into."
+git fetch -q "$REMOTE" "$TARGET"
+BASE=$(git merge-base FETCH_HEAD HEAD)
+LINES=$(git diff --numstat "$BASE" | awk '{ n += $1 + $2 } END { print n + 0 }')
+[ "$LINES" != 0 ] || die "There is nothing to review: the branch changes nothing since $TARGET."
+echo "pull=$PR" >> "$LOOPRAIL_STATE_UPDATES"
+echo "target=$TARGET" >> "$LOOPRAIL_OUTPUTS"
+echo "lines=$LINES" >> "$LOOPRAIL_OUTPUTS"
+echo "head=$(git rev-parse HEAD)" >> "$LOOPRAIL_OUTPUTS"
+

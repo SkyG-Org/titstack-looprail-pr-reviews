@@ -1,0 +1,52 @@
+
+RuleName                                    Severity ScriptName             Line Message
+--------                                    -------- ----------             ---- -------
+PSUseShouldProcessForStateChangingFunctions Warning  Invoke-WinUtilISO.ps1  67   Function 'Set-WinUtilISOStep' has verb that could change system state. Therefore, the function has to support 'ShouldPr
+                                                                                 ocess'.
+PSUseShouldProcessForStateChangingFunctions Warning  win11creator.Tests.ps1 94   Function 'New-WinUtilDriverExportHarness' has verb that could change system state. Therefore, the function has to suppo
+                                                                                 rt 'ShouldProcess'.
+PSReviewUnusedParameter                     Warning  win11creator.Tests.ps1 1229 The parameter 'Arguments' has been declared but not used. 
+
+
+
+Running tests from 3 files.
+Install : Could not schedule Install : pool failed
+Install : Could not schedule Install : progress unavailable
+Example : Example failed after 0 ms : boom
+Example : Example failed after 3 ms : second failure
+Install summary: 0 succeeded, 1 skipped, 0 failed
+  skipped  Microsoft.Sysinternals.ProcessExplorer - already installed for the current user; elevated WinUtil cannot update it
+Install : Install failed after 0 ms : boom
+First : First failed after 0 ms : boom
+Broken : Could not schedule Broken : pool is gone
+[+] /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/job-layer.Tests.ps1 4.29s (88 tests)
+[+] /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/runspace.Tests.ps1 1.49s (13 tests)
+[-] Win11 Creator setup media.adds eligible drivers to one install.wim index and does not create $WinpeDriver$ 164ms
+ Expected 9, but got 10.
+ at @($script:dismCalls | Where-Object { $_ -match '/Add-Driver' }).Count | Should -Be 9, /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:520
+[-] Win11 Creator setup media.keeps a stale duplicate folder that contains a retained nested package 41ms
+ Expected regular expression 'Keeping excluded driver package directory '.*main\.inf_amd64_11111111aaaaaaaa' because it contains a retained nested package' to match 'Added WinUtil post-install AppX, registry, and scheduled-task customizations to autounattend.xml.|Written autounattend.xml with WinUtil setup customizations to ISO root (/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtilIsoStaleNestedRetained_5faa910b-649c-42f4-9379-e9da3374241c/autounattend.xml).|Staged 10 WinUtil setup script fallback files at '/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtilIsoStaleNestedRetained_5faa910b-649c-42f4-9379-e9da3374241c/sources/$OEM$/$$/Setup/Scripts'.|Written sources\ei.cfg for EditionID 'Professional'.|Exporting current system drivers before WIM driver injection...|DISM export-driver completed.|Excluding stale duplicate driver package '/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtil_DriverExport_20261224_101024_0a568feb/main.inf_amd64_11111111aaaaaaaa' (DriverVer 1/1/2023,1.0.0.0) superseded by '/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtil_DriverExport_20261224_101024_0a568feb/main.inf_amd64_22222222bbbbbbbb' (DriverVer 6/1/2024,2.0.0.0).|Exported 2 of 3 driver packages (1 excluded).|Warning: could not classify storage driver '/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtil_DriverExport_20261224_101024_0a568feb/main.inf_amd64_11111111aaaaaaaa/retained_child/network.inf': Cannot find path '/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtil_DriverExport_20261224_101024_0a568feb/main.inf_amd64_11111111aaaaaaaa/retained_child/network.inf' because it does not exist.|Adding 2 root driver packages to install.wim.|Mounting install.wim index 6 for driver injection...|DISM mount completed.|DISM add-driver:/main.inf_amd64_22222222bbbbbbbb completed.|DISM add-driver:/main.inf_amd64_11111111aaaaaaaa/retained_child completed.|Added 2 of 2 driver packages to install.wim.|Committing the driver-only install.wim change...|DISM commit completed.|Driver injection complete; install.wim metadata validation passed.', but it did not match.
+ at ($logs -join '|') | Should -Match "Keeping excluded driver package directory '.*main\.inf_amd64_11111111aaaaaaaa' because it contains a retained nested package", /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:695
+[-] Win11 Creator setup media.removes a stale duplicate INF before recursively adding its retained ancestor 48ms
+ Expected 1, but got 3.
+ at $addDriverCalls.Count | Should -Be 1, /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:726
+[-] Win11 Creator setup media.discards partial changes and commits the remaining drivers when one package fails to add 58ms
+ Expected 2, but got 1.
+ at @($script:dismCalls | Where-Object { $_ -match '/Mount-Image' }).Count | Should -Be 2, /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:837
+[-] Win11 Creator setup media.discards the mount and keeps going when every driver package fails to add 67ms
+ Expected 8, but got 9.
+ at @($script:dismCalls | Where-Object { $_ -match '/Add-Driver' }).Count | Should -Be $script:expectedRootPackages, /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:877
+[-] Win11 Creator setup media.finds exported drivers when the temp path contains wildcard characters 54ms
+ Expected regular expression 'Added 8 of 8 driver packages' to match 'Added WinUtil post-install AppX, registry, and scheduled-task customizations to autounattend.xml.|Written autounattend.xml with WinUtil setup customizations to ISO root (/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtilIsoDriverGlob_a08c034d-d09f-44f1-a222-86d8bfbf6981/autounattend.xml).|Staged 10 WinUtil setup script fallback files at '/tmp/nix-shell.GMz5H0/tmp.pnqoXXC7r2/WinUtilIsoDriverGlob_a08c034d-d09f-44f1-a222-86d8bfbf6981/sources/$OEM$/$$/Setup/Scripts'.|Written sources\ei.cfg for EditionID 'Professional'.|Exporting current system drivers before WIM driver injection...|DISM export-driver completed.|Exported 9 of 9 driver packages (0 excluded).|Warning: boot.wim was not found; Windows Setup will not have injected storage drivers.|Adding 9 root driver packages to install.wim.|Mounting install.wim index 6 for driver injection...|DISM mount completed.|DISM add-driver:/group_a/duplicate completed.|DISM add-driver:/nested_pkg/x64 completed.|DISM add-driver:/nested_pkg completed.|DISM add-driver:/net_pkg_v2 completed.|DISM add-driver:/system_pkg completed.|DISM add-driver:/net_pkg completed.|DISM add-driver:/scsi_pkg completed.|DISM add-driver:/group_b/duplicate completed.|DISM add-driver:/storage_pkg completed.|Added 9 of 9 driver packages to install.wim.|Committing the driver-only install.wim change...|DISM commit completed.|Driver injection complete; install.wim metadata validation passed.', but it did not match.
+ at ($logs -join '|') | Should -Match "Added $script:expectedRootPackages of $script:expectedRootPackages driver packages", /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:916
+[-] Win11 Creator setup media.FirstLogon update service restoration.restores ordinary services and writes the protected Medic startup value directly 50ms
+ ParameterBindingException: A parameter cannot be found that matches parameter name 'Type'.
+ at <ScriptBlock>, <No file>:26
+ at <ScriptBlock>, /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:1239
+[-] Win11 Creator setup media.FirstLogon update service restoration.keeps failures observable while attempting the remaining restoration work 29ms
+ ParameterBindingException: A parameter cannot be found that matches parameter name 'Type'.
+ at <ScriptBlock>, <No file>:26
+ at <ScriptBlock>, /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5349/pester/win11creator.Tests.ps1:1268
+Tests completed in 7.37s
+Tests Passed: 137, Failed: 8, Skipped: 0, Inconclusive: 0, NotRun: 0
+137 tests passed, 0 failed. 8 more need Windows. Script Analyzer: 0 errors, 3 warnings.

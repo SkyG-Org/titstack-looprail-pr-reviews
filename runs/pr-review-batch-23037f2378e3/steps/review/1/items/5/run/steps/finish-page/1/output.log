@@ -1,0 +1,5 @@
+$ SAID='save them as a patch'; PR='5343'; TITLE='chore(deps): bump release-drafter/release-drafter from 7 to 8'; DIR='work/pr-5343'; HEAD='f9dce19c0999bd90d533c0c7e6263715d9f78256'
+set -eu
+node tools/write-review.mjs --pr "$PR" --title "$TITLE" --dir "$DIR" --head "$HEAD" --done "$SAID"
+
+Wrote reviews/pr-5343.md: 2 rounds, 1 finding, clean.

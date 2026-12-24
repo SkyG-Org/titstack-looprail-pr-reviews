@@ -1,0 +1,70 @@
+{
+  "prs": [
+    {
+      "pr": 5351,
+      "title": "fix(updates): keep unrelated policies in Windows Update reset",
+      "dir": "work/pr-5351",
+      "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    },
+    {
+      "pr": 5349,
+      "title": "fix(win11creator): pass --scope machine when installing oscdimg",
+      "dir": "work/pr-5349",
+      "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    },
+    {
+      "pr": 5348,
+      "title": "chore(deps): bump semver from 7.8.5 to 7.8.6 in /docs",
+      "dir": "work/pr-5348",
+      "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    },
+    {
+      "pr": 5347,
+      "title": "chore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6 in /docs",
+      "dir": "work/pr-5347",
+      "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    },
+    {
+      "pr": 5346,
+      "title": "chore(deps): bump parse5, hast-util-from-html and hast-util-raw in /docs",
+      "dir": "work/pr-5346",
+      "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    },
+    {
+      "pr": 5343,
+      "title": "chore(deps): bump release-drafter/release-drafter from 7 to 8",
+      "dir": "work/pr-5343",
+      "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+      "judge_with": "agent",
+      "max_rounds": 6,
+      "ask": true,
+      "coderabbit": false,
+      "remote_writes": false
+    }
+  ]
+}

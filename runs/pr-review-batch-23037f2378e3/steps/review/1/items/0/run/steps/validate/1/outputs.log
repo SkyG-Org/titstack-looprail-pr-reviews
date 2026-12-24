@@ -1,0 +1,22 @@
+
+RuleName                                    Severity ScriptName             Line Message
+--------                                    -------- ----------             ---- -------
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 10   The parameter 'Message' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 10   The parameter 'Level' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 10   The parameter 'Component' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 13   The parameter 'Message' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 13   The parameter 'Title' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 13   The parameter 'Button' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 13   The parameter 'Icon' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 16   The parameter 'State' has been declared but not used. 
+PSReviewUnusedParameter                     Warning  update-reset.Tests.ps1 23   The parameter 'InputObject' has been declared but not used. 
+PSUseShouldProcessForStateChangingFunctions Warning  update-reset.Tests.ps1 20   Function 'Remove-BitsTransfer' has verb that could change system state. Therefore, the function has to support 'ShouldP
+                                                                                 rocess'.
+
+
+
+Running tests from 1 files.
+[+] /mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/work/pr-5351/pester/update-reset.Tests.ps1 3.41s (8 tests)
+Tests completed in 3.43s
+Tests Passed: 8, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+8 tests passed, 0 failed. Script Analyzer: 0 errors, 10 warnings.

@@ -1,0 +1,19 @@
+$ BASE='aae45786e58737aa1eb8d6694d20100178a07895'; WITH='agent'
+set -eu
+printf '%s\n' graded_severity=[] graded_sure=[] graded_back=[] >> "$LOOPRAIL_STATE_UPDATES"
+[ "$WITH" = decision-model ] || { echo 'items=[]' >> "$LOOPRAIL_OUTPUTS"; exit 0; }
+D="$LOOPRAIL_OUTPUTS.d"; mkdir -p "$D"; : > "$D/items"
+jq -c '.raw[]' "$LOOPRAIL_STATE" > "$D/raw"
+while read -r J; do
+  AT=$(printf '%s\n' "$J" | jq -r '.file // ""'); F=${AT%%:*}; L=$(printf '%s\n' "${AT#*:}" | sed 's/[^0-9].*//'); L=${L:-1}
+  : > "$D/code"; : > "$D/diff"
+  # Only files git knows: a finding never makes this step read anything else.
+  if [ -n "$F" ] && git ls-files --error-unmatch -- "$F" > /dev/null 2>&1 && [ ! -L "$F" ]; then
+    FROM=$((L > 40 ? L - 40 : 1)); sed -n "$FROM,$((L + 40))p" "$F" | head -c 8000 > "$D/code"
+    git diff "$BASE" -- "$F" | head -c 12000 > "$D/diff"
+  fi
+  printf '%s\n' "$J" | jq -c --rawfile code "$D/code" --rawfile change "$D/diff" --slurpfile s "$LOOPRAIL_STATE" \
+    '{ n, source, title, body, file: (.file // ""), code: $code, change: $change, before: ([$s[0].history[] | { round, title, severity }] | tojson) }' >> "$D/items"
+done < "$D/raw"
+jq -s '{ items: . }' "$D/items" > "$LOOPRAIL_OUTPUTS"
+

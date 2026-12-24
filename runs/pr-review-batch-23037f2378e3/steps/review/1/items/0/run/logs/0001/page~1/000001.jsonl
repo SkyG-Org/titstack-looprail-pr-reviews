@@ -1,0 +1,2 @@
+{"v":1,"seq":202,"at":"2026-12-24T15:08:08.819539571Z","session":1,"source":"shell","kind":"call","step":"page","loop":1,"item":null,"block":"202","text":"node tools/write-review.mjs --pr '5351' --title 'fix(updates): keep unrelated policies in Windows Update reset' --dir 'work/pr-5351' --head 'd841bdbe61fd45c23285db6d795dac9d722772ef'","data":{"index":0}}
+{"v":1,"seq":204,"at":"2026-12-24T15:08:08.905198922Z","session":1,"source":"shell","kind":"result","step":"page","loop":1,"item":null,"block":"202","text":"exit 0","data":{"index":0,"exit":0}}

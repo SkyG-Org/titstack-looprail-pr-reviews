@@ -1,0 +1,4 @@
+$ jq -r '.findings[] | "[\(.severity)] \(.title)"' "$LOOPRAIL_STATE"
+jq -e '.findings | length == 0' "$LOOPRAIL_STATE" > /dev/null
+
+[blocker] release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag

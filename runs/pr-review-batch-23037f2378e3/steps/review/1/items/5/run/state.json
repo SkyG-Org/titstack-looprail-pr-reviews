@@ -1,0 +1,631 @@
+{
+  "loop": "pr-review",
+  "file": ".agents/looprails/pr-review.toml",
+  "project": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review",
+  "hash": "698cfc3deddca03100aa059dfea24afd8ca99373b11d641d36ea14c887c7663d",
+  "inputs": {
+    "ask": true,
+    "check": "sh '/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'",
+    "coderabbit": false,
+    "dir": "work/pr-5343",
+    "hosted_reviewer": "coderabbitai",
+    "judge_with": "agent",
+    "max_rounds": 6,
+    "poll_seconds": 30,
+    "pr": 5343,
+    "remote": "origin",
+    "remote_writes": false,
+    "title": "chore(deps): bump release-drafter/release-drafter from 7 to 8"
+  },
+  "started": "2026-12-24T15:05:04.671981771Z",
+  "finished": "2026-12-24T15:15:29.784791469Z",
+  "exit": 0,
+  "end": "passed",
+  "steps": [
+    {
+      "name": "setup",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "head": "f9dce19c0999bd90d533c0c7e6263715d9f78256",
+        "lines": 2,
+        "target": "main"
+      },
+      "started": "2026-12-24T15:05:04.696685142Z",
+      "finished": "2026-12-24T15:05:04.806120125Z",
+      "input": "Checks the tools and that nothing is uncommitted, checks out the pull request or keeps the current b...",
+      "output": "head=f9dce19c0999bd90d533c0c7e6263715d9f78256; lines=2; target=main",
+      "files": {
+        "commands": [
+          "PR='5343'; REMOTE='origin'; WRITES='false'\nset -eu\ndie() { echo \"$1\" \u003e\u00262; exit 1; }\ncommand -v jq \u003e/dev/null || die \"jq is not installed.\"\nif [ \"$WRITES\" = true ]; then\n  command -v gh \u003e/dev/null || die \"gh is not installed.\"\nfi\n# looprail keeps its run folders in .tmp/: keep them out of the change.\nEX=$(git rev-parse --git-path info/exclude); mkdir -p \"$(dirname \"$EX\")\"\ngrep -qxF '/.tmp/' \"$EX\" 2\u003e/dev/null || echo '/.tmp/' \u003e\u003e \"$EX\"\n[ -z \"$(git status --porcelain)\" ] || { git status --short \u003e\u00262; die \"Commit or stash these first, so the loop cannot mix them into the change.\"; }\n\nHEADREF=$(git symbolic-ref -q --short \"refs/remotes/$REMOTE/HEAD\" || true); DEFAULT=${HEADREF#\"$REMOTE\"/}\nif [ \"$PR\" != 0 ] \u0026\u0026 [ \"$WRITES\" = false ]; then\n  TARGET=$DEFAULT\nelif [ \"$PR\" != 0 ]; then\n  gh pr checkout \"$PR\"\n  V=$(gh pr view \"$PR\" --json state,baseRefName)\n  [ \"$(printf '%s\\n' \"$V\" | jq -r .state)\" = OPEN ] || die \"Pull request $PR is not open.\"\n  TARGET=$(printf '%s\\n' \"$V\" | jq -r .baseRefName)\nelse\n  [ -n \"$DEFAULT\" ] || DEFAULT=$(git remote show \"$REMOTE\" | sed -n 's/.*HEAD branch: //p')\n  TARGET=$DEFAULT\n  B=$(git branch --show-current)\n  if [ -z \"$B\" ] || [ \"$B\" = \"$DEFAULT\" ]; then\n    git switch -c \"review-loop-$(git rev-parse --short HEAD)\"\n  elif [ \"$WRITES\" = true ] \u0026\u0026 V=$(gh pr view \"$B\" --json number,state,baseRefName 2\u003e/dev/null) \u0026\u0026 [ \"$(printf '%s\\n' \"$V\" | jq -r .state)\" = OPEN ]; then\n    PR=$(printf '%s\\n' \"$V\" | jq -r .number); TARGET=$(printf '%s\\n' \"$V\" | jq -r .baseRefName)\n  fi\nfi\n[ -n \"$TARGET\" ] || die \"Cannot tell which branch this goes into.\"\ngit fetch -q \"$REMOTE\" \"$TARGET\"\nBASE=$(git merge-base FETCH_HEAD HEAD)\nLINES=$(git diff --numstat \"$BASE\" | awk '{ n += $1 + $2 } END { print n + 0 }')\n[ \"$LINES\" != 0 ] || die \"There is nothing to review: the branch changes nothing since $TARGET.\"\necho \"pull=$PR\" \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\necho \"target=$TARGET\" \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\necho \"lines=$LINES\" \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\necho \"head=$(git rev-parse HEAD)\" \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n"
+        ]
+      }
+    },
+    {
+      "name": "fix",
+      "kind": "agent",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "summary": "Fixed the release-drafter v8 finding: `.github/release-drafter.yml` change-template now uses the v8 names, `- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)`, in place of the removed `$TITLE`/`$AUTHOR`/`$NUMBER`. The extra `#` is dropped because `$CHANGE_REFERENCE` already renders as `#42`. A search confirms no names v8 rejects remain. It is not tested in CI because the workflow only runs by hand, and the docs don't say whether `$CHANGE_AUTHOR` already has an `@`. No finding was left alone. v8 also deprecates the top-level `exclude-labels` and shows category labels under `when:`, but those were not listed and were left as they are."
+      },
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2789,
+        "total_tokens": 212102,
+        "cached_read_tokens": 178131,
+        "cached_write_tokens": 31172,
+        "context_used": 46009,
+        "lower_bound": true
+      },
+      "started": "2026-12-24T15:08:39.951861696Z",
+      "finished": "2026-12-24T15:09:59.116012719Z",
+      "model": "agent-harness opus",
+      "brief": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/.agents/looprails/pr-review/fix.md",
+      "input": "brief fix.md [needs setup]",
+      "output": "summary=Fixed the release-drafter v8 finding: `.github/release-drafter.yml` change-template now uses...",
+      "tokens": {
+        "in": 209313,
+        "out": 2789
+      },
+      "changes": {
+        "added": 1,
+        "removed": 1,
+        "files_edited": 1,
+        "files_read": 1
+      },
+      "files": {
+        "read": [
+          ".github/workflows/pre-release.yaml"
+        ],
+        "edited": [
+          ".github/release-drafter.yml"
+        ],
+        "commands": [
+          "git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a; cat .github/release-drafter.yml; grep -n \"release-drafter\" -A8 .github/workflows/*.y*ml",
+          "grep -nE '\\$(CATEGORY|TITLE|NUMBERS|NUMBER|AUTHORS|AUTHOR|AUTHOR_URL|BODY|URL|BASE_REF_NAME|HEAD_REF_NAME)\\b' .github/release-drafter.yml; echo \"exit=$?\"; python3 -I -c \"import yaml,sys;print(yaml.safe_load(open('.github/release-drafter.yml'))['change-template'])\"; git status --short"
+        ]
+      }
+    },
+    {
+      "name": "round",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "started": "2026-12-24T15:09:59.129639308Z",
+      "finished": "2026-12-24T15:09:59.221488903Z",
+      "input": "Starts a round: counts it, stops the loop at the cap, finds where the branch left its target now, an...",
+      "files": {
+        "commands": [
+          "REMOTE='origin'; TARGET='main'; MAX='6'\nPHASE='local'; OPEN='false'; N='0'\nset -eu\ngit fetch -q \"$REMOTE\" \"$TARGET\"\nBASE=$(git merge-base FETCH_HEAD HEAD)\nif [ \"$PHASE\" = hosted ] \u0026\u0026 [ \"$OPEN\" = false ]; then\n  N=0\nelse\n  N=$((N + 1))\n  if [ \"$N\" -gt \"$MAX\" ]; then\n    echo \"$MAX local rounds and still not clean. Left to fix:\" \u003e\u00262\n    jq -r '.findings[] | \"- [\\(.severity)] \\(.title)\"' \"$LOOPRAIL_STATE\" \u003e\u00262\n    exit 1\n  fi\n  # A new file counts as part of the diff from here on.\n  git add -AN\n  printf '%s\\n' phase=local raw=[] \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\nfi\nprintf '%s\\n' \"local_round=$N\" \"base=$BASE\" open=false findings=[] verdicts=[] \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\n",
+          "REMOTE='origin'; TARGET='main'; MAX='6'\nPHASE='local'; OPEN='true'; N='1'\nset -eu\ngit fetch -q \"$REMOTE\" \"$TARGET\"\nBASE=$(git merge-base FETCH_HEAD HEAD)\nif [ \"$PHASE\" = hosted ] \u0026\u0026 [ \"$OPEN\" = false ]; then\n  N=0\nelse\n  N=$((N + 1))\n  if [ \"$N\" -gt \"$MAX\" ]; then\n    echo \"$MAX local rounds and still not clean. Left to fix:\" \u003e\u00262\n    jq -r '.findings[] | \"- [\\(.severity)] \\(.title)\"' \"$LOOPRAIL_STATE\" \u003e\u00262\n    exit 1\n  fi\n  # A new file counts as part of the diff from here on.\n  git add -AN\n  printf '%s\\n' phase=local raw=[] \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\nfi\nprintf '%s\\n' \"local_round=$N\" \"base=$BASE\" open=false findings=[] verdicts=[] \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\n"
+        ]
+      }
+    },
+    {
+      "name": "validate",
+      "kind": "shell-gate",
+      "status": "passed",
+      "loops": 2,
+      "accepted": true,
+      "outputs": {
+        "findings": [],
+        "open": false,
+        "told": {
+          "passed": true,
+          "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+          "what": "checks"
+        }
+      },
+      "started": "2026-12-24T15:09:59.234779992Z",
+      "finished": "2026-12-24T15:10:00.205149782Z",
+      "input": "Runs the repository's own checks; when they fail, their last output goes to the fixer and no review ...",
+      "output": "findings=[]; open=false; told=map[passed:true said:0 tests passed, 0 failed. Script Analyzer: 0 erro...",
+      "files": {
+        "commands": [
+          "CHECK='sh '\\''/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'\\'''\nLOG=\"$LOOPRAIL_OUTPUTS.log\"\nif sh -c \"$CHECK\" \u003e \"$LOG\" 2\u003e\u00261; then\n  printf '%s\\n' findings=[] open=false \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  tail -n 1 \"$LOG\" | jq -Rrc '\"told=\" + ({ what: \"checks\", passed: true, said: . } | tojson)' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\nelse\n  tail -c 8000 \"$LOG\"\n  tail -c 8000 \"$LOG\" | jq -Rrsc --arg c \"$CHECK\" '\"findings=\" + ([{ title: \"The checks fail\", severity: \"blocker\", body: (\"`\" + $c + \"` fails. The end of its output:\\n\\n\" + .) }] | tojson)' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  tail -n 1 \"$LOG\" | jq -Rrc '\"told=\" + ({ what: \"checks\", passed: false, said: . } | tojson)' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  echo open=true \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  exit 1\nfi\n",
+          "CHECK='sh '\\''/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/tools/check.sh'\\'''\nLOG=\"$LOOPRAIL_OUTPUTS.log\"\nif sh -c \"$CHECK\" \u003e \"$LOG\" 2\u003e\u00261; then\n  printf '%s\\n' findings=[] open=false \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  tail -n 1 \"$LOG\" | jq -Rrc '\"told=\" + ({ what: \"checks\", passed: true, said: . } | tojson)' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\nelse\n  tail -c 8000 \"$LOG\"\n  tail -c 8000 \"$LOG\" | jq -Rrsc --arg c \"$CHECK\" '\"findings=\" + ([{ title: \"The checks fail\", severity: \"blocker\", body: (\"`\" + $c + \"` fails. The end of its output:\\n\\n\" + .) }] | tojson)' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  tail -n 1 \"$LOG\" | jq -Rrc '\"told=\" + ({ what: \"checks\", passed: false, said: . } | tojson)' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  echo open=true \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n  exit 1\nfi\n"
+        ]
+      }
+    },
+    {
+      "name": "coderabbit",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "outputs": {
+        "findings": [],
+        "status": "missing"
+      },
+      "started": "2026-12-24T15:10:00.226273076Z",
+      "finished": "2026-12-24T15:10:00.257474034Z",
+      "input": "Reviews the change with the CodeRabbit CLI when it is installed, never on paid credits. [needs valid...",
+      "output": "findings=[]; status=missing",
+      "files": {
+        "commands": [
+          "BASE='6d226a595713d75e18d9f9ca8a6de9b89d49208a'; USE='false'\nset -u\nout() { jq -nc --arg s \"$1\" --argjson f \"$2\" '{ status: $s, findings: $f }' \u003e \"$LOOPRAIL_OUTPUTS\"; }\n[ \"$USE\" = true ] || { echo \"Left to the reviewer agent.\"; out missing '[]'; exit 0; }\nCR=$(command -v coderabbit || true); [ -n \"$CR\" ] || CR=\"$HOME/.local/bin/coderabbit\"\n[ -x \"$CR\" ] || { echo \"The CodeRabbit CLI is not installed.\"; out missing '[]'; exit 0; }\ncase \"$(readlink -f \"$CR\")\" in\n  \"$(pwd -P)\"/* | /tmp/*) echo \"Not running $CR: it is inside the project or a temp folder.\" \u003e\u00262; exit 1 ;;\nesac\nAUTH=$(\"$CR\" auth status --agent 2\u003e\u00261)\nprintf '%s\\n' \"$AUTH\" | grep -Eq '\"authenticated\": *true' || { echo \"CodeRabbit is not signed in: $AUTH\" \u003e\u00262; exit 1; }\nif printf '%s\\n' \"$AUTH\" | grep -Eq 'reauthentication_required|refresh_unavailable'; then echo \"CodeRabbit needs a new sign-in.\" \u003e\u00262; exit 1; fi\nLOG=\"$LOOPRAIL_OUTPUTS.ndjson\"\n\"$CR\" review --agent --base-commit \"$BASE\" \u003e \"$LOG\" 2\u003e\u00261\ncat \"$LOG\"\nif jq -Rne '[inputs | fromjson? | objects] | any(.type == \"complete\" and .status == \"review_completed\")' \"$LOG\" \u003e /dev/null; then\n  jq -Rnc '[inputs | fromjson? | objects | select(.type == \"finding\")\n    | { source: \"coderabbit\", file: ((.fileName // .file // .path // \"\") | tostring),\n        title: ((.title // .message // .comment // .codegenInstructions // \"CodeRabbit finding\") | tostring | split(\"\\n\")[0][:200]), body: tojson }]' \"$LOG\" \u003e \"$LOG.found\"\n  # A finding that cannot be read must not pass for a clean review.\n  jq -Rne --slurpfile f \"$LOG.found\" '[inputs | select(startswith(\"{\"))] as $lines\n    | ([$lines[] | fromjson?] | length) == ($lines | length)\n      and ([$lines[] | fromjson? | select(.type == \"complete\") | .findings // 0 | if type == \"array\" then length elif type == \"number\" then . else 0 end] | add) \u003c= ($f[0] | length)' \"$LOG\" \u003e /dev/null \\\n    || { echo \"CodeRabbit reported findings that this step cannot read. Its output is above.\" \u003e\u00262; exit 1; }\n  out reviewed \"$(cat \"$LOG.found\")\"\nelif grep -Eiq 'action_required|rate.?limit|quota|out of credits|insufficient credits|review cap' \"$LOG\"; then\n  echo \"CodeRabbit is out of included quota: the reviewer agent takes this round.\"\n  out limited '[]'\nelse\n  echo \"The CodeRabbit review did not complete.\" \u003e\u00262\n  exit 1\nfi\n",
+          "BASE='6d226a595713d75e18d9f9ca8a6de9b89d49208a'; USE='false'\nset -u\nout() { jq -nc --arg s \"$1\" --argjson f \"$2\" '{ status: $s, findings: $f }' \u003e \"$LOOPRAIL_OUTPUTS\"; }\n[ \"$USE\" = true ] || { echo \"Left to the reviewer agent.\"; out missing '[]'; exit 0; }\nCR=$(command -v coderabbit || true); [ -n \"$CR\" ] || CR=\"$HOME/.local/bin/coderabbit\"\n[ -x \"$CR\" ] || { echo \"The CodeRabbit CLI is not installed.\"; out missing '[]'; exit 0; }\ncase \"$(readlink -f \"$CR\")\" in\n  \"$(pwd -P)\"/* | /tmp/*) echo \"Not running $CR: it is inside the project or a temp folder.\" \u003e\u00262; exit 1 ;;\nesac\nAUTH=$(\"$CR\" auth status --agent 2\u003e\u00261)\nprintf '%s\\n' \"$AUTH\" | grep -Eq '\"authenticated\": *true' || { echo \"CodeRabbit is not signed in: $AUTH\" \u003e\u00262; exit 1; }\nif printf '%s\\n' \"$AUTH\" | grep -Eq 'reauthentication_required|refresh_unavailable'; then echo \"CodeRabbit needs a new sign-in.\" \u003e\u00262; exit 1; fi\nLOG=\"$LOOPRAIL_OUTPUTS.ndjson\"\n\"$CR\" review --agent --base-commit \"$BASE\" \u003e \"$LOG\" 2\u003e\u00261\ncat \"$LOG\"\nif jq -Rne '[inputs | fromjson? | objects] | any(.type == \"complete\" and .status == \"review_completed\")' \"$LOG\" \u003e /dev/null; then\n  jq -Rnc '[inputs | fromjson? | objects | select(.type == \"finding\")\n    | { source: \"coderabbit\", file: ((.fileName // .file // .path // \"\") | tostring),\n        title: ((.title // .message // .comment // .codegenInstructions // \"CodeRabbit finding\") | tostring | split(\"\\n\")[0][:200]), body: tojson }]' \"$LOG\" \u003e \"$LOG.found\"\n  # A finding that cannot be read must not pass for a clean review.\n  jq -Rne --slurpfile f \"$LOG.found\" '[inputs | select(startswith(\"{\"))] as $lines\n    | ([$lines[] | fromjson?] | length) == ($lines | length)\n      and ([$lines[] | fromjson? | select(.type == \"complete\") | .findings // 0 | if type == \"array\" then length elif type == \"number\" then . else 0 end] | add) \u003c= ($f[0] | length)' \"$LOG\" \u003e /dev/null \\\n    || { echo \"CodeRabbit reported findings that this step cannot read. Its output is above.\" \u003e\u00262; exit 1; }\n  out reviewed \"$(cat \"$LOG.found\")\"\nelif grep -Eiq 'action_required|rate.?limit|quota|out of credits|insufficient credits|review cap' \"$LOG\"; then\n  echo \"CodeRabbit is out of included quota: the reviewer agent takes this round.\"\n  out limited '[]'\nelse\n  echo \"The CodeRabbit review did not complete.\" \u003e\u00262\n  exit 1\nfi\n"
+        ]
+      }
+    },
+    {
+      "name": "review",
+      "kind": "agent",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "outputs": {
+        "findings": []
+      },
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 749,
+        "total_tokens": 121578,
+        "cached_read_tokens": 117820,
+        "cached_write_tokens": 3001,
+        "context_used": 41454,
+        "lower_bound": true
+      },
+      "started": "2026-12-24T15:10:00.270837784Z",
+      "finished": "2026-12-24T15:10:07.207432497Z",
+      "model": "agent-harness sonnet",
+      "brief": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/.agents/looprails/pr-review/review.md",
+      "input": "brief review.md [needs coderabbit]",
+      "output": "findings=[]",
+      "tokens": {
+        "in": 232476,
+        "out": 1124
+      },
+      "files": {
+        "commands": [
+          "git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a",
+          "grep -rn \"release-drafter\" .github | head -20; sed -n 95,125p .github/workflows/pre-release.yaml",
+          "git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a --stat; git status --short",
+          "git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a -- .github/release-drafter.yml; cat .github/release-drafter.yml"
+        ]
+      }
+    },
+    {
+      "name": "skeptic",
+      "kind": "agent",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "outputs": {
+        "findings": []
+      },
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 3221,
+        "total_tokens": 234915,
+        "cached_read_tokens": 221714,
+        "cached_write_tokens": 9970,
+        "context_used": 63518,
+        "lower_bound": true
+      },
+      "started": "2026-12-24T15:10:00.219754752Z",
+      "finished": "2026-12-24T15:11:27.351271253Z",
+      "model": "agent-harness opus",
+      "brief": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/.agents/looprails/pr-review/skeptic.md",
+      "input": "brief skeptic.md [needs validate]",
+      "output": "findings=[]",
+      "tokens": {
+        "in": 528341,
+        "out": 7988
+      },
+      "changes": {
+        "added": 0,
+        "removed": 0,
+        "files_read": 1
+      },
+      "files": {
+        "read": [
+          ".github/workflows/pre-release.yaml"
+        ],
+        "commands": [
+          "git status --short \u0026\u0026 git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a --stat \u0026\u0026 git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a",
+          "grep -rn \"release-drafter\" --include=*.y*ml --include=*.md --include=*.mdx . | grep -v node_modules; cat .github/release-drafter.yml; git log --oneline -5 -- .github/workflows/pre-release.yaml; ls .github/workflows",
+          "git status --short \u0026\u0026 git log --oneline -3 \u0026\u0026 git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a"
+        ]
+      }
+    },
+    {
+      "name": "collect",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "outputs": {
+        "any": false
+      },
+      "started": "2026-12-24T15:11:27.365221829Z",
+      "finished": "2026-12-24T15:11:27.397562809Z",
+      "input": "Waits for every reviewer of the round and numbers what they said, so none is lost on the way to the ...",
+      "output": "any=false",
+      "files": {
+        "commands": [
+          "jq -r '\"raw=\" + (.raw | to_entries | map(.value + { n: .key }) | tojson)' \"$LOOPRAIL_STATE\" \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\njq -r '\"any=\" + (.raw | length \u003e 0 | tostring)' \"$LOOPRAIL_STATE\" \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n",
+          "jq -r '\"raw=\" + (.raw | to_entries | map(.value + { n: .key }) | tojson)' \"$LOOPRAIL_STATE\" \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\njq -r '\"any=\" + (.raw | length \u003e 0 | tostring)' \"$LOOPRAIL_STATE\" \u003e\u003e \"$LOOPRAIL_OUTPUTS\"\n"
+        ]
+      }
+    },
+    {
+      "name": "judge",
+      "kind": "agent",
+      "status": "skipped",
+      "loops": 1,
+      "accepted": false,
+      "model": "agent-harness opus",
+      "brief": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/.agents/looprails/pr-review/judge.md",
+      "input": "brief judge.md [needs collect]",
+      "files": {
+        "commands": [
+          "git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a --stat \u0026\u0026 git diff 6d226a595713d75e18d9f9ca8a6de9b89d49208a \u0026\u0026 cat .github/release-drafter.yml \u0026\u0026 sed -n 95,130p .github/workflows/pre-release.yaml",
+          "cd /tmp \u0026\u0026 gh api repos/release-drafter/release-drafter/git/refs/tags/v8 --jq .object 2\u003e\u00261; gh api \"repos/release-drafter/release-drafter/contents/packages/core/src/config/merge-input-and-config.ts?ref=v8\" --jq .content 2\u003e\u00261 | base64 -d | grep -n -i -B3 -A15 'removed from' | head -60",
+          "curl -sL \"https://raw.githubusercontent.com/release-drafter/release-drafter/v8/packages/core/src/config/merge-input-and-config.ts\" | grep -n -i -B5 -A20 'removed from' | head -80",
+          "curl -sL \"https://raw.githubusercontent.com/release-drafter/release-drafter/v8/packages/core/src/config/merge-input-and-config.ts\" | sed -n 215,240p; curl -sL \"https://raw.githubusercontent.com/release-drafter/release-drafter/v8/packages/core/src/config/merge-input-and-config.ts\" | grep -n 'validateParsedConfig'",
+          "curl -sL \"https://raw.githubusercontent.com/release-drafter/release-drafter/v8/packages/core/src/config/merge-input-and-config.ts\" | sed -n 60,100p",
+          "sed -n 1,95p .github/workflows/pre-release.yaml | grep -n -E 'on:|workflow_dispatch|tag|push|needs|name:'"
+        ]
+      }
+    },
+    {
+      "name": "evidence",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "outputs": {
+        "items": []
+      },
+      "started": "2026-12-24T15:11:27.424422236Z",
+      "finished": "2026-12-24T15:11:27.469894285Z",
+      "input": "For a decision model, puts the code, the change and the earlier verdicts beside each finding; hands ...",
+      "output": "items=[]",
+      "files": {
+        "commands": [
+          "BASE='6d226a595713d75e18d9f9ca8a6de9b89d49208a'; WITH='agent'\nset -eu\nprintf '%s\\n' graded_severity=[] graded_sure=[] graded_back=[] \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\n[ \"$WITH\" = decision-model ] || { echo 'items=[]' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"; exit 0; }\nD=\"$LOOPRAIL_OUTPUTS.d\"; mkdir -p \"$D\"; : \u003e \"$D/items\"\njq -c '.raw[]' \"$LOOPRAIL_STATE\" \u003e \"$D/raw\"\nwhile read -r J; do\n  AT=$(printf '%s\\n' \"$J\" | jq -r '.file // \"\"'); F=${AT%%:*}; L=$(printf '%s\\n' \"${AT#*:}\" | sed 's/[^0-9].*//'); L=${L:-1}\n  : \u003e \"$D/code\"; : \u003e \"$D/diff\"\n  # Only files git knows: a finding never makes this step read anything else.\n  if [ -n \"$F\" ] \u0026\u0026 git ls-files --error-unmatch -- \"$F\" \u003e /dev/null 2\u003e\u00261 \u0026\u0026 [ ! -L \"$F\" ]; then\n    FROM=$((L \u003e 40 ? L - 40 : 1)); sed -n \"$FROM,$((L + 40))p\" \"$F\" | head -c 8000 \u003e \"$D/code\"\n    git diff \"$BASE\" -- \"$F\" | head -c 12000 \u003e \"$D/diff\"\n  fi\n  printf '%s\\n' \"$J\" | jq -c --rawfile code \"$D/code\" --rawfile change \"$D/diff\" --slurpfile s \"$LOOPRAIL_STATE\" \\\n    '{ n, source, title, body, file: (.file // \"\"), code: $code, change: $change, before: ([$s[0].history[] | { round, title, severity }] | tojson) }' \u003e\u003e \"$D/items\"\ndone \u003c \"$D/raw\"\njq -s '{ items: . }' \"$D/items\" \u003e \"$LOOPRAIL_OUTPUTS\"\n",
+          "BASE='6d226a595713d75e18d9f9ca8a6de9b89d49208a'; WITH='agent'\nset -eu\nprintf '%s\\n' graded_severity=[] graded_sure=[] graded_back=[] \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\n[ \"$WITH\" = decision-model ] || { echo 'items=[]' \u003e\u003e \"$LOOPRAIL_OUTPUTS\"; exit 0; }\nD=\"$LOOPRAIL_OUTPUTS.d\"; mkdir -p \"$D\"; : \u003e \"$D/items\"\njq -c '.raw[]' \"$LOOPRAIL_STATE\" \u003e \"$D/raw\"\nwhile read -r J; do\n  AT=$(printf '%s\\n' \"$J\" | jq -r '.file // \"\"'); F=${AT%%:*}; L=$(printf '%s\\n' \"${AT#*:}\" | sed 's/[^0-9].*//'); L=${L:-1}\n  : \u003e \"$D/code\"; : \u003e \"$D/diff\"\n  # Only files git knows: a finding never makes this step read anything else.\n  if [ -n \"$F\" ] \u0026\u0026 git ls-files --error-unmatch -- \"$F\" \u003e /dev/null 2\u003e\u00261 \u0026\u0026 [ ! -L \"$F\" ]; then\n    FROM=$((L \u003e 40 ? L - 40 : 1)); sed -n \"$FROM,$((L + 40))p\" \"$F\" | head -c 8000 \u003e \"$D/code\"\n    git diff \"$BASE\" -- \"$F\" | head -c 12000 \u003e \"$D/diff\"\n  fi\n  printf '%s\\n' \"$J\" | jq -c --rawfile code \"$D/code\" --rawfile change \"$D/diff\" --slurpfile s \"$LOOPRAIL_STATE\" \\\n    '{ n, source, title, body, file: (.file // \"\"), code: $code, change: $change, before: ([$s[0].history[] | { round, title, severity }] | tojson) }' \u003e\u003e \"$D/items\"\ndone \u003c \"$D/raw\"\njq -s '{ items: . }' \"$D/items\" \u003e \"$LOOPRAIL_OUTPUTS\"\n"
+        ]
+      }
+    },
+    {
+      "name": "grade",
+      "kind": "decision-model",
+      "status": "skipped",
+      "loops": 2,
+      "accepted": false,
+      "input": "[needs evidence]"
+    },
+    {
+      "name": "graded",
+      "kind": "shell",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "Turns the decision model's grades into the judge's verdicts. [needs grade]"
+    },
+    {
+      "name": "sort",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "started": "2026-12-24T15:11:27.510726424Z",
+      "finished": "2026-12-24T15:11:27.564361899Z",
+      "input": "Keeps the blocker and should findings for the fixer and records every verdict; an item with no verdi...",
+      "files": {
+        "commands": [
+          "ROUND='1'\nset -eu\nALL=$(jq -c '(.verdicts | map({ key: (.n | tostring), value: . }) | from_entries) as $v | [.raw[] | . + ($v[.n | tostring] // { severity: \"missing\" })]' \"$LOOPRAIL_STATE\")\nLOST=$(printf '%s\\n' \"$ALL\" | jq -r '.[] | select(.severity == \"missing\") | \"- \\(.n): \\(.title)\"')\n[ -z \"$LOST\" ] || { printf 'The judge gave no verdict on:\\n%s\\n' \"$LOST\" \u003e\u00262; exit 1; }\nprintf '%s\\n' \"$ALL\" | jq -r '.[] | \"\\(.severity)  [\\(.source)] \\(.title)\\n    \\(.reason)\"'\nprintf '%s\\n' \"$ALL\" | jq -r --argjson r \"$ROUND\" '\n  map(select(.severity == \"blocker\" or .severity == \"should\")) as $f\n  | \"story+=\\({ what: \"verdicts\", round: $r, items: map({ source, title, file: (.file // \"\"), severity, reason, body }) } | tojson)\", \"findings=\\($f | tojson)\", \"open=\\($f | length \u003e 0)\",\n    (.[] | \"history+=\" + ({ round: $r, source, title, file: (.file // \"\"), severity, reason } | tojson))' \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\n",
+          "ROUND='2'\nset -eu\nALL=$(jq -c '(.verdicts | map({ key: (.n | tostring), value: . }) | from_entries) as $v | [.raw[] | . + ($v[.n | tostring] // { severity: \"missing\" })]' \"$LOOPRAIL_STATE\")\nLOST=$(printf '%s\\n' \"$ALL\" | jq -r '.[] | select(.severity == \"missing\") | \"- \\(.n): \\(.title)\"')\n[ -z \"$LOST\" ] || { printf 'The judge gave no verdict on:\\n%s\\n' \"$LOST\" \u003e\u00262; exit 1; }\nprintf '%s\\n' \"$ALL\" | jq -r '.[] | \"\\(.severity)  [\\(.source)] \\(.title)\\n    \\(.reason)\"'\nprintf '%s\\n' \"$ALL\" | jq -r --argjson r \"$ROUND\" '\n  map(select(.severity == \"blocker\" or .severity == \"should\")) as $f\n  | \"story+=\\({ what: \"verdicts\", round: $r, items: map({ source, title, file: (.file // \"\"), severity, reason, body }) } | tojson)\", \"findings=\\($f | tojson)\", \"open=\\($f | length \u003e 0)\",\n    (.[] | \"history+=\" + ({ round: $r, source, title, file: (.file // \"\"), severity, reason } | tojson))' \u003e\u003e \"$LOOPRAIL_STATE_UPDATES\"\n"
+        ]
+      }
+    },
+    {
+      "name": "answer",
+      "kind": "shell",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "On a round of hosted feedback, replies to and resolves the threads the judge settled: a bot's false ..."
+    },
+    {
+      "name": "page",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 2,
+      "accepted": false,
+      "started": "2026-12-24T15:11:27.591593388Z",
+      "finished": "2026-12-24T15:11:27.680918132Z",
+      "input": "Writes the review so far to reviews/pr-\u003cnumber\u003e.md, and the same page as HTML. [needs answer]",
+      "files": {
+        "commands": [
+          "node tools/write-review.mjs --pr '5343' --title 'chore(deps): bump release-drafter/release-drafter from 7 to 8' --dir 'work/pr-5343' --head 'f9dce19c0999bd90d533c0c7e6263715d9f78256'",
+          "node tools/write-review.mjs --pr '5343' --title 'chore(deps): bump release-drafter/release-drafter from 7 to 8' --dir 'work/pr-5343' --head 'f9dce19c0999bd90d533c0c7e6263715d9f78256'"
+        ]
+      }
+    },
+    {
+      "name": "progress",
+      "kind": "shell-gate",
+      "status": "passed",
+      "loops": 2,
+      "accepted": true,
+      "started": "2026-12-24T15:11:27.695213927Z",
+      "finished": "2026-12-24T15:11:27.723368663Z",
+      "input": "Stops and asks a person when a finding came back two rounds in a row, or when the fixes made the cha...",
+      "files": {
+        "commands": [
+          "START='2'; BASE='6d226a595713d75e18d9f9ca8a6de9b89d49208a'\nBACK=$(jq -r '.findings[] | select(.repeats \u003e= 2) | \"- \\(.title) (\\(.repeats) rounds in a row)\"' \"$LOOPRAIL_STATE\")\n[ -z \"$BACK\" ] || { printf 'The loop is going in circles on:\\n%s\\n' \"$BACK\" \u003e\u00262; exit 1; }\nNOW=$(git diff --numstat \"$BASE\" | awk '{ n += $1 + $2 } END { print n + 0 }')\necho \"The change was $START lines and is $NOW now.\"\n[ \"$NOW\" -le $((START * 2 + 200)) ] || { echo \"The fixes grew the change from $START to $NOW lines. Is that still the same pull request?\" \u003e\u00262; exit 1; }\n",
+          "START='2'; BASE='6d226a595713d75e18d9f9ca8a6de9b89d49208a'\nBACK=$(jq -r '.findings[] | select(.repeats \u003e= 2) | \"- \\(.title) (\\(.repeats) rounds in a row)\"' \"$LOOPRAIL_STATE\")\n[ -z \"$BACK\" ] || { printf 'The loop is going in circles on:\\n%s\\n' \"$BACK\" \u003e\u00262; exit 1; }\nNOW=$(git diff --numstat \"$BASE\" | awk '{ n += $1 + $2 } END { print n + 0 }')\necho \"The change was $START lines and is $NOW now.\"\n[ \"$NOW\" -le $((START * 2 + 200)) ] || { echo \"The fixes grew the change from $START to $NOW lines. Is that still the same pull request?\" \u003e\u00262; exit 1; }\n"
+        ]
+      }
+    },
+    {
+      "name": "clean",
+      "kind": "shell-gate",
+      "status": "passed",
+      "loops": 2,
+      "accepted": true,
+      "returns": 1,
+      "started": "2026-12-24T15:11:27.737412939Z",
+      "finished": "2026-12-24T15:11:27.762224495Z",
+      "input": "Passes when no blocker or should finding is left; anything else goes to the fixer and starts a new r...",
+      "files": {
+        "commands": [
+          "jq -r '.findings[] | \"[\\(.severity)] \\(.title)\"' \"$LOOPRAIL_STATE\"\njq -e '.findings | length == 0' \"$LOOPRAIL_STATE\" \u003e /dev/null\n",
+          "jq -r '.findings[] | \"[\\(.severity)] \\(.title)\"' \"$LOOPRAIL_STATE\"\njq -e '.findings | length == 0' \"$LOOPRAIL_STATE\" \u003e /dev/null\n"
+        ]
+      }
+    },
+    {
+      "name": "commit",
+      "kind": "shell",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "Commits the round's fixes as one commit. [needs clean]"
+    },
+    {
+      "name": "outgoing",
+      "kind": "agent-gate",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "model": "agent-harness opus",
+      "brief": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/.agents/looprails/pr-review/outgoing.md",
+      "input": "brief outgoing.md [needs commit]"
+    },
+    {
+      "name": "describe",
+      "kind": "agent",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "model": "agent-harness opus",
+      "brief": "/mnt/Data/Projects/SkyG/VideoMaking/looprails-pr-review/.agents/looprails/pr-review/describe.md",
+      "input": "brief describe.md [needs outgoing]"
+    },
+    {
+      "name": "push",
+      "kind": "shell",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "Pushes the branch once, never by force, and opens the pull request or updates its description. [need..."
+    },
+    {
+      "name": "hosted",
+      "kind": "wait",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "waiting for: CI and the hosted review to finish on the commit just pushed [needs push]"
+    },
+    {
+      "name": "hosted_clean",
+      "kind": "shell-gate",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "Passes when the pull request asks for nothing more; anything else goes back to the judge, and what h..."
+    },
+    {
+      "name": "report",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "clean": false,
+        "text": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is f9dce19c0999bd90d533c0c7e6263715d9f78256. Uncommitted fixes:\n .github/release-drafter.yml | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n"
+      },
+      "started": "2026-12-24T15:11:27.860023634Z",
+      "finished": "2026-12-24T15:11:27.938466006Z",
+      "input": "Reads the branch and the pull request once more, and says clean only when every gate holds on this v...",
+      "output": "clean=false; text=Clean locally. Rounds run: 2. Nothing was committed or pushed. HEAD is f9dce19c099...",
+      "files": {
+        "commands": [
+          "PR='5343'; WRITES='false'; ROUNDS='2'; BASE='6d226a595713d75e18d9f9ca8a6de9b89d49208a'\nset -eu\nD=\"$LOOPRAIL_OUTPUTS.d\"; mkdir -p \"$D\"; : \u003e \"$D/left\"\nSHA=$(git rev-parse HEAD)\nif [ \"$WRITES\" != true ]; then\n  { echo \"Clean locally. Rounds run: $ROUNDS. Nothing was committed or pushed.\"\n    echo \"HEAD is $SHA. Uncommitted fixes:\"; git diff --stat; } \u003e \"$D/text\"\n  CLEAN=false\nelse\n  for _ in 1 2 3 4 5 6; do\n    gh pr view \"$PR\" --json url,isDraft,mergeable,mergeStateStatus,reviewDecision,headRefOid \u003e \"$D/pr\"\n    jq -e '.mergeable != \"UNKNOWN\" and .mergeStateStatus != \"UNKNOWN\"' \"$D/pr\" \u003e /dev/null \u0026\u0026 break\n    sleep 5\n  done\n  OWNER=$(jq -r '.url | split(\"/\")[3]' \"$D/pr\"); NAME=$(jq -r '.url | split(\"/\")[4]' \"$D/pr\")\n  OPEN=$(gh api graphql --paginate -f o=\"$OWNER\" -f r=\"$NAME\" -F n=\"$PR\" -f query='query($o: String!, $r: String!, $n: Int!, $endCursor: String) {\n    repository(owner: $o, name: $r) { pullRequest(number: $n) { reviewThreads(first: 100, after: $endCursor) { pageInfo { hasNextPage endCursor } nodes { isResolved } } } } }' \\\n    | jq -s '[.[].data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)] | length')\n  [ -z \"$(git status --porcelain)\" ] || echo \"The worktree has uncommitted changes.\" \u003e\u003e \"$D/left\"\n  jq -r --arg sha \"$SHA\" --argjson open \"$OPEN\" '\n    (if .headRefOid != $sha then \"The pull request is at \\(.headRefOid), not at the commit reviewed here.\" else empty end),\n    (if .isDraft then \"It is still a draft.\" else empty end),\n    (if $open \u003e 0 then \"Open review threads: \\($open).\" else empty end),\n    (if .reviewDecision == \"REVIEW_REQUIRED\" then \"It needs an approving review.\" elif .reviewDecision == \"CHANGES_REQUESTED\" then \"A reviewer asked for changes and has to look again.\" else empty end),\n    (if .mergeable != \"MERGEABLE\" then \"GitHub says it cannot be merged: \\(.mergeable).\" else empty end),\n    (if (.mergeStateStatus | IN(\"CLEAN\", \"HAS_HOOKS\")) or .isDraft or .reviewDecision == \"REVIEW_REQUIRED\" or .reviewDecision == \"CHANGES_REQUESTED\" then empty else \"GitHub says its merge state is \\(.mergeStateStatus).\" end)' \"$D/pr\" \u003e\u003e \"$D/left\"\n  if [ -s \"$D/left\" ]; then CLEAN=false; echo \"Not ready to merge yet.\" \u003e \"$D/text\"; else CLEAN=true; echo \"Clean and approved.\" \u003e \"$D/text\"; fi\n  # His last step: a clean pull request waits for his own approval and merge.\n  if [ \"$(cat \"$D/left\")\" = \"It needs an approving review.\" ]; then echo \"Clean. All it still needs is an approving review.\" \u003e \"$D/text\"; : \u003e \"$D/left\"; fi\n  { jq -r .url \"$D/pr\"; echo \"Commit $SHA. Rounds run: $ROUNDS.\"; sed 's/^/- /' \"$D/left\"; } \u003e\u003e \"$D/text\"\nfi\njq -r 'if (.notes | length) \u003e 0 then \"Notes:\", (.notes | unique[] | \"- \" + .) else empty end' \"$LOOPRAIL_STATE\" \u003e\u003e \"$D/text\"\ncat \"$D/text\"\njq -n --rawfile t \"$D/text\" --argjson c \"$CLEAN\" '{ text: $t, clean: $c }' \u003e \"$LOOPRAIL_OUTPUTS\"\n"
+        ]
+      }
+    },
+    {
+      "name": "decide",
+      "kind": "human",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "{{ steps.report.outputs.text }} Read the code and do your manual tests first. Merge it? [needs repor..."
+    },
+    {
+      "name": "merge",
+      "kind": "shell",
+      "status": "skipped",
+      "loops": 0,
+      "accepted": false,
+      "input": "Approves the pull request when it needs that, then squashes and merges the commit you read, and no l..."
+    },
+    {
+      "name": "keep",
+      "kind": "human",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "outputs": {
+        "answer": "save them as a patch"
+      },
+      "started": "2026-12-24T15:11:27.980619446Z",
+      "finished": "2026-12-24T15:15:29.612142956Z",
+      "input": "PR {{ inputs.pr }} is clean after {{ steps.round.loops }} round(s). The review is in reviews/pr-{{ i...",
+      "output": "answer=save them as a patch"
+    },
+    {
+      "name": "finish-page",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "started": "2026-12-24T15:15:29.627024478Z",
+      "finished": "2026-12-24T15:15:29.724505766Z",
+      "input": "Adds how it ended to the page, and saves the patch when you asked for it. [needs keep]",
+      "files": {
+        "commands": [
+          "SAID='save them as a patch'; PR='5343'; TITLE='chore(deps): bump release-drafter/release-drafter from 7 to 8'; DIR='work/pr-5343'; HEAD='f9dce19c0999bd90d533c0c7e6263715d9f78256'\nset -eu\nnode tools/write-review.mjs --pr \"$PR\" --title \"$TITLE\" --dir \"$DIR\" --head \"$HEAD\" --done \"$SAID\"\n"
+        ]
+      }
+    },
+    {
+      "name": "patch",
+      "kind": "shell",
+      "status": "passed",
+      "loops": 1,
+      "accepted": false,
+      "started": "2026-12-24T15:15:29.738822526Z",
+      "finished": "2026-12-24T15:15:29.763670323Z",
+      "input": "Saves the loop's fixes as reviews/pr-\u003cnumber\u003e.patch, for you to use or send. [needs finish-page]",
+      "files": {
+        "commands": [
+          "PR='5343'; DIR='work/pr-5343'; HEAD='f9dce19c0999bd90d533c0c7e6263715d9f78256'\nset -eu\nOUT=\"$PWD/reviews/pr-$PR.patch\"\ngit -C \"$DIR\" diff \"$HEAD\" \u003e \"$OUT\"\nif [ -s \"$OUT\" ]; then echo \"Saved reviews/pr-$PR.patch\"; else rm \"$OUT\"; echo \"The loop changed nothing, so there is no patch.\"; fi\n"
+        ]
+      }
+    }
+  ],
+  "changes": {
+    "added": 1,
+    "removed": 1,
+    "files_edited": 1,
+    "files_read": 1
+  },
+  "state": {
+    "base": "6d226a595713d75e18d9f9ca8a6de9b89d49208a",
+    "decision": "save them as a patch",
+    "findings": [],
+    "fixes": [
+      "Fixed the release-drafter v8 finding: `.github/release-drafter.yml` change-template now uses the v8 names, `- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)`, in place of the removed `$TITLE`/`$AUTHOR`/`$NUMBER`. The extra `#` is dropped because `$CHANGE_REFERENCE` already renders as `#42`. A search confirms no names v8 rejects remain. It is not tested in CI because the workflow only runs by hand, and the docs don't say whether `$CHANGE_AUTHOR` already has an `@`. No finding was left alone. v8 also deprecates the top-level `exclude-labels` and shows category labels under `when:`, but those were not listed and were left as they are."
+    ],
+    "graded_back": [],
+    "graded_severity": [],
+    "graded_sure": [],
+    "history": [
+      {
+        "file": ".github/workflows/pre-release.yaml:107",
+        "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+        "round": 1,
+        "severity": "blocker",
+        "source": "skeptic",
+        "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+      }
+    ],
+    "local_round": 2,
+    "notes": [],
+    "open": false,
+    "parked": [],
+    "phase": "local",
+    "pull": 5343,
+    "pushed": "",
+    "pushed_at": "",
+    "raw": [],
+    "story": [
+      {
+        "passed": true,
+        "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+        "what": "checks"
+      },
+      {
+        "items": [
+          {
+            "body": "The change bumps release-drafter to @v8 but leaves .github/release-drafter.yml unchanged. Line 20 of that file sets change-template to '- $TITLE @$AUTHOR (#$NUMBER)'. The v8 README says: 'Version 8 removes the old unprefixed change variables, including $TITLE, $NUMBER...'. In the v8.0.0 source, validateParsedConfig (packages/core/src/config/merge-input-and-config.ts) searches change-template, pr-template and commit-template for /\\$(?:CATEGORY|TITLE|NUMBERS|NUMBER|AUTHORS|AUTHOR|AUTHOR_URL|BODY|URL|BASE_REF_NAME|HEAD_REF_NAME)\\b/. When it finds a match it throws Error(\"'change-template' uses variables removed from change-entry templates: $TITLE, $AUTHOR, $NUMBER. Use the namespaced $CHANGE_* variables...\"). It does not map the old names to new ones. Steps: start 'Pre-Release WinUtil' by hand. The build-runspace job compiles, opens the docs-update PR and pushes the yy.MM.dd tag (pre-release.yaml:67-85). The release job then reaches 'Generate Release Notes' (pre-release.yaml:107), and release-drafter fails config validation. No release is created, no winutil.ps1 asset is uploaded, and the tag is left with no release. The workflow only runs on workflow_dispatch, so no PR check exercises this path before a real release. The bump only works if release-drafter.yml moves to the v8 variable names in the same change (the v8 docs list $CHANGE_TITLE, $CHANGE_AUTHOR and $CHANGE_REFERENCE). The call chain above validateParsedConfig was not read, so 'the step fails' assumes nothing catches the error.",
+            "file": ".github/workflows/pre-release.yaml:107",
+            "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+            "severity": "blocker",
+            "source": "skeptic",
+            "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+          }
+        ],
+        "round": 1,
+        "what": "verdicts"
+      },
+      {
+        "passed": true,
+        "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+        "what": "checks"
+      },
+      {
+        "items": [],
+        "round": 2,
+        "what": "verdicts"
+      }
+    ],
+    "verdicts": []
+  },
+  "outputs": {
+    "history": [
+      {
+        "file": ".github/workflows/pre-release.yaml:107",
+        "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+        "round": 1,
+        "severity": "blocker",
+        "source": "skeptic",
+        "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+      }
+    ],
+    "report": "Clean locally. Rounds run: 2. Nothing was committed or pushed.\nHEAD is f9dce19c0999bd90d533c0c7e6263715d9f78256. Uncommitted fixes:\n .github/release-drafter.yml | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "rounds": [
+      {
+        "passed": true,
+        "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+        "what": "checks"
+      },
+      {
+        "items": [
+          {
+            "body": "The change bumps release-drafter to @v8 but leaves .github/release-drafter.yml unchanged. Line 20 of that file sets change-template to '- $TITLE @$AUTHOR (#$NUMBER)'. The v8 README says: 'Version 8 removes the old unprefixed change variables, including $TITLE, $NUMBER...'. In the v8.0.0 source, validateParsedConfig (packages/core/src/config/merge-input-and-config.ts) searches change-template, pr-template and commit-template for /\\$(?:CATEGORY|TITLE|NUMBERS|NUMBER|AUTHORS|AUTHOR|AUTHOR_URL|BODY|URL|BASE_REF_NAME|HEAD_REF_NAME)\\b/. When it finds a match it throws Error(\"'change-template' uses variables removed from change-entry templates: $TITLE, $AUTHOR, $NUMBER. Use the namespaced $CHANGE_* variables...\"). It does not map the old names to new ones. Steps: start 'Pre-Release WinUtil' by hand. The build-runspace job compiles, opens the docs-update PR and pushes the yy.MM.dd tag (pre-release.yaml:67-85). The release job then reaches 'Generate Release Notes' (pre-release.yaml:107), and release-drafter fails config validation. No release is created, no winutil.ps1 asset is uploaded, and the tag is left with no release. The workflow only runs on workflow_dispatch, so no PR check exercises this path before a real release. The bump only works if release-drafter.yml moves to the v8 variable names in the same change (the v8 docs list $CHANGE_TITLE, $CHANGE_AUTHOR and $CHANGE_REFERENCE). The call chain above validateParsedConfig was not read, so 'the step fails' assumes nothing catches the error.",
+            "file": ".github/workflows/pre-release.yaml:107",
+            "reason": "The change moves release-drafter to @v8 but leaves `.github/release-drafter.yml:20` with `change-template: '- $TITLE @$AUTHOR (#$NUMBER)'`. In v8, `merge-input-and-config.ts` runs `validateParsedConfig` inside the config parse, with no catch, and it throws on exactly those legacy variables. So 'Generate Release Notes' fails after build-runspace has already pushed the date tag. The template has to move to the $CHANGE_* names in the same change.",
+            "severity": "blocker",
+            "source": "skeptic",
+            "title": "release-drafter v8 rejects the repo's change-template, so the pre-release workflow fails after pushing the tag"
+          }
+        ],
+        "round": 1,
+        "what": "verdicts"
+      },
+      {
+        "passed": true,
+        "said": "0 tests passed, 0 failed. Script Analyzer: 0 errors, 0 warnings.",
+        "what": "checks"
+      },
+      {
+        "items": [],
+        "round": 2,
+        "what": "verdicts"
+      }
+    ]
+  }
+}

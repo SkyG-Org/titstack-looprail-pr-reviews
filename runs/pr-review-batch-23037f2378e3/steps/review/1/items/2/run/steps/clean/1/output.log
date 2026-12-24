@@ -1,0 +1,3 @@
+$ jq -r '.findings[] | "[\(.severity)] \(.title)"' "$LOOPRAIL_STATE"
+jq -e '.findings | length == 0' "$LOOPRAIL_STATE" > /dev/null
+
